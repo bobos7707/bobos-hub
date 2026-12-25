@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOBOS Hub · 보보의 영역전개</title>
+<meta name="description" content="보보스가 만들고 운영하는 앱·도구·시스템의 메인 허브. 연금 포털, 하이퍼리퀴드 고수 지갑 트래커, 디젠봇 신호 시스템 등.">
+<style>
+:root{--bg:#0b0d12;--panel:#12151d;--panel2:#171b26;--line:#232838;--text:#e8eaf0;--mut:#9aa3b5;--acc:#f5c518;--acc2:#4cc2ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{padding:64px 0 40px;background:radial-gradient(900px 420px at 20% -10%,rgba(245,197,24,.14),transparent 60%),radial-gradient(800px 400px at 90% 0%,rgba(76,194,255,.12),transparent 60%)}
+.label{font-size:12px;letter-spacing:.28em;color:var(--acc);font-weight:700}
+h1{font-size:clamp(44px,8vw,84px);font-weight:900;letter-spacing:-.02em;margin:10px 0 6px}
+h1 .thin{color:var(--mut);font-weight:300}
+.lede{font-size:clamp(16px,2.4vw,20px);color:var(--mut);max-width:720px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{display:block;font-size:30px;font-weight:900}
+.stat span{font-size:12px;letter-spacing:.14em;color:var(--mut)}
+section{padding:44px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.sec-head h2{font-size:28px;font-weight:900}
+.sec-head .n{color:var(--acc);font-weight:900;font-size:28px}
+.sec-sub{color:var(--mut);margin-bottom:20px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:#39415c}
+.thumb{height:140px;position:relative;display:flex;align-items:flex-end;padding:14px}
+.thumb .big{font-size:34px;font-weight:900;letter-spacing:-.01em;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.badge{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:4px 9px;border-radius:999px}
+.badge.live{background:var(--acc);color:#141414;border-color:var(--acc)}
+.t1{background:linear-gradient(135deg,#3a2c00,#f5c518 130%)}
+.t2{background:linear-gradient(135deg,#06283d,#4cc2ff 140%)}
+.t3{background:linear-gradient(135deg,#2b1035,#b06ee8 140%)}
+.t4{background:linear-gradient(135deg,#101418,#5b6b7a 130%)}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.kicker{font-size:11px;letter-spacing:.16em;color:var(--mut);font-weight:700}
+.card h3{font-size:19px;font-weight:800}
+.card p{font-size:14px;color:var(--mut);flex:1}
+.go{font-size:13px;font-weight:800;color:var(--acc2)}
+.go.off{color:var(--mut)}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;transition:transform .15s,border-color .15s}
+.tool:hover{transform:translateY(-3px);border-color:#39415c}
+.tool .cat{font-size:11px;letter-spacing:.16em;color:var(--acc);font-weight:800}
+.tool h3{font-size:17px;font-weight:800}
+.tool p{font-size:14px;color:var(--mut);flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--mut)}
+.play{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:22px}
+.play ol{margin:10px 0 0 20px;color:var(--mut);font-size:14px;display:grid;gap:8px}
+.play b{color:var(--text)}
+.channels{display:grid;gap:10px}
+.ch{display:flex;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:border-color .15s}
+.ch:hover{border-color:#39415c}
+.ch b{font-size:16px}
+.ch span{color:var(--mut);font-size:13px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:28px 0 44px;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:var(--acc2)}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="label">BOBOS SYSTEMS / 2026.12</div>
+<h1>BOBOS <span class="thin">Hub.</span></h1>
+<p class="lede">보보스가 직접 만들고 매일 돌리는 앱·도구·시스템의 메인 허브입니다. 연금 설계부터 고수 지갑 추적, 신호 시스템까지 — 가설을 데이터로 검증해 배포합니다.</p>
+<div class="stats">
+<div class="stat"><b>2</b><span>LIVE WEB APPS</span></div>
+<div class="stat"><b>10+</b><span>TOOLS &amp; SYSTEMS</span></div>
+<div class="stat"><b>24/7</b><span>WALLET WATCH</span></div>
+<div class="stat"><b>0</b><span>INSTALL NEEDED</span></div>
+</div>
+</div></header>
+
+<section><div class="wrap">
+<div class="sec-head"><h2>대표 앱</h2><span class="n">4</span></div>
+<p class="sec-sub">브라우저에서 바로 열리는 공개 앱과 개발 중인 프로젝트</p>
+<div class="grid">
+<a class="card" href="https://bobos7707.github.io/my-pension/" target="_blank" rel="noopener">
+<div class="thumb t1"><span class="badge live">LIVE · 2026.12</span><span class="big">나의 연금</span></div>
+<div class="body"><div class="kicker">PENSION PORTAL</div><h3>나의 연금 포털</h3>
+<p>퇴직연금 ETF 1,200여 종목을 한도(70%/100%)까지 확인해 조합을 찾고, 분기 스윙 규칙과 전략 백테스트까지 한 화면에서 봅니다. 평일 장 마감 후 자동 업데이트.</p>
+<span class="go">열어보기 ↗</span></div></a>
+
+<a class="card" href="https://bobos7707.github.io/hl-tracker-bobos/" target="_blank" rel="noopener">
+<div class="thumb t2"><span class="badge live">LIVE · 1H UPDATE</span><span class="big">고수 지갑</span></div>
+<div class="body"><div class="kicker">HYPERLIQUID TRACKER</div><h3>하이퍼리퀴드 고수 지갑 트래커</h3>
+<p>선별한 고수 지갑 18개의 포지션과 카피 섀도우 성적을 공개합니다. 숏만 고정 단위 장부까지, 판정 기준을 먼저 정하고 숫자로 검증합니다.</p>
+<span class="go">열어보기 ↗</span></div></a>
+
+<div class="card">
+<div class="thumb t3"><span class="badge">PRIVATE APP</span><span class="big">필름 스냅</span></div>
+<div class="body"><div class="kicker">AI PHOTO STUDIO</div><h3>필름 스냅 사진 생성</h3>
+<p>요청을 제출하면 실제로 이미지가 생성돼 히스토리와 라이브러리에 쌓이는 개인용 AI 사진 스튜디오. 필름 카메라 감성의 스냅을 만듭니다.</p>
+<span class="go off">비공개 운영 중</span></div></div>
+
+<div class="card">
+<div class="thumb t4"><span class="badge">IN DEVELOPMENT</span><span class="big">Gangnam<br>Blackout</span></div>
+<div class="body"><div class="kicker">UE5.9 · SINGLE FPS</div><h3>GangnamBlackout</h3>
+<p>장대비 속 강남역, 정전이 무기가 되는 실사 싱글플레이 FPS 미션. Unreal Engine 5.9로 에이전트와 함께 개발 중입니다.</p>
+<span class="go off">개발 중</span></div></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><h2>도구 &amp; 시스템</h2><span class="n">10</span></div>
+<p class="sec-sub">매일 돌아가는 자동화와 분석 시스템 (일부는 비공개 운영)</p>
+<div class="grid">
+<div class="tool"><div class="cat">신호 시스템</div><h3>디젠봇 신호 시스템</h3><p>홀더 가속·시청자 급등·채널 겹침을 실시간으로 포착하는 토큰 신호 파이프라인. 신호 기록은 영구 보존하고 섀도우로 검증합니다.</p><div class="tags"><span class="tag">실시간 감지</span><span class="tag">섀도우 검증</span></div></div>
+<div class="tool"><div class="cat">지갑 분석</div><h3>하이퍼리퀴드 지갑 탐색기</h3><p>후보 465개 지갑의 건당 수익·기간별 승률·최근거래 활성도를 한 표에서 비교하고 추적 후보를 골라냅니다.</p><div class="tags"><span class="tag">스크리닝</span><span class="tag">승률 1/7/14/30일</span></div></div>
+<div class="tool"><div class="cat">섀도우</div><h3>TOP10 동적 따라가기</h3><p>건당·승률·활성도 합산 상위 10개 지갑만 매일 재선정해 따라가는 페이퍼 섀도우. 멤버 교체와 진입을 텔레그램으로 알립니다.</p><div class="tags"><span class="tag">매일 재선정</span><span class="tag">페이퍼</span></div></div>
+<div class="tool"><div class="cat">감시</div><h3>고수 지갑 24/7 감시</h3><p>새 포지션·방향 전환·분할 매매(TWAP) 시작을 30초~3분 간격으로 감시해 텔레그램으로 바로 알립니다.</p><div class="tags"><span class="tag">텔레그램 알림</span><span class="tag">TWAP 추적</span></div></div>
+<div class="tool"><div class="cat">아비트라지</div><h3>갭 레이더</h3><p>현물이 선물보다 비싼 갭을 15분마다 기록하는 실험 레이더. 살 수 있는 갭만 골라 모의거래로 판정합니다.</p><div class="tags"><span class="tag">모의거래</span><span class="tag">사전등록 판정</span></div></div>
+<div class="tool"><div class="cat">연금 분석</div><h3>연금 ETF 공식 확인</h3><p>운용사 공식 화면에서 퇴직연금 가능 여부와 한도를 종목별로 확인해 데이터에 반영하는 검증 파이프라인.</p><div class="tags"><span class="tag">518종목 확인</span><span class="tag">출처 기록</span></div></div>
+<div class="tool"><div class="cat">자동 요약</div><h3>AI News 자동 요약</h3><p>매일 아침 AI 소식을 모아 핵심만 추려 텔레그램과 카카오톡으로 보내는 자동 브리핑.</p><div class="tags"><span class="tag">매일 08:00</span><span class="tag">미디어 첨부</span></div></div>
+<div class="tool"><div class="cat">AI 에이전트</div><h3>카리나 (Muse)</h3><p>이 허브를 포함해 앱 개발·데이터 분석·감시·요약을 함께 하는 개인 AI 에이전트. PC 실측 숫자로 보고합니다.</p><div class="tags"><span class="tag">병렬 에이전트</span><span class="tag">실측 보고</span></div></div>
+<div class="tool"><div class="cat">백테스트</div><h3>전략 검증 랩</h3><p>아이디어마다 사전등록 판정 기준을 정하고 기간 분리·비용 반영·상위 제외까지 통과해야 채택하는 검증 체계.</p><div class="tags"><span class="tag">건당 기대값</span><span class="tag">기간 분리</span></div></div>
+<div class="tool"><div class="cat">대시보드</div><h3>테일 허브</h3><p>집 PC에서 도는 대시보드들을 한곳에 모아 상태 점과 함께 보여주는 개인용 관제 화면.</p><div class="tags"><span class="tag">실시간 상태</span><span class="tag">비공개</span></div></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><h2>운영 원칙</h2><span class="n">PLAYBOOK</span></div>
+<p class="sec-sub">숫자를 믿기 전에 정하는 것들</p>
+<div class="play">
+<ol>
+<li><b>판정 기준 먼저.</b> 청산 건수와 건당 기대값 기준을 사전등록하고, 기준 전 숫자는 성과로 인용하지 않습니다.</li>
+<li><b>기간 분리 생존.</b> 최고 조합보다 앞/뒤 기간 모두 플러스인지를 봅니다. 승률보다 건당 기대값과 최대 손실이 먼저입니다.</li>
+<li><b>섀도우 먼저, 실전은 나중.</b> 청산 유동성이 검증되기 전 섀도우 절대금액은 상대 비교용으로만 씁니다.</li>
+<li><b>마이너스는 폐기 후보.</b> 덜 잃게 만드는 개선안은 전략이 아닙니다. 어떻게 해도 손실인 전략은 기록하고 접습니다.</li>
+</ol>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><h2>공식 채널</h2><span class="n">2</span></div>
+<p class="sec-sub">새 앱과 업데이트 소식</p>
+<div class="channels">
+<a class="ch" href="https://t.me/bobo3000s" target="_blank" rel="noopener"><b>텔레그램 · 보보의 영역전개</b><span>t.me/bobo3000s ↗</span></a>
+<a class="ch" href="https://github.com/bobos7707" target="_blank" rel="noopener"><b>GitHub · bobos7707</b><span>공개 앱 저장소 ↗</span></a>
+</div>
+</div></section>
+
+<footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%">
+<span>© 보보의 영역전개 · <a href="https://t.me/bobo3000s" target="_blank" rel="noopener">t.me/bobo3000s</a></span>
+<span id="views"></span>
+</div></footer>
+<script>
+// 조회수: 같은 브라우저는 하루 1번만 셈
+(function(){var v=document.getElementById("views");var k="bobos-hub-views";var t=new Date().toDateString();
+if(localStorage.getItem(k)===t){v.textContent="조회수는 하루에 한 번만 셉니다";}
+else{localStorage.setItem(k,t);v.innerHTML='조회수 <img alt="조회수" style="vertical-align:middle" src="https://hits.sh/bobos7707.github.io/bobos-hub.svg?label=&color=16161a">';}})();
+</script>
+</body>
+</html>
