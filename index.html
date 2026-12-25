@@ -71,10 +71,24 @@ footer a{color:var(--acc);font-weight:600}
 .ch b{font-size:16.5px;color:var(--ink)}
 .ch span{color:var(--mut);font-size:13.5px;font-family:"JetBrains Mono",monospace}
 @media(max-width:640px){.stat{min-width:45%}nav.top .links{gap:14px;font-size:13px}}
+/* BOBOS 로고 3+5 조합(그라데이션 슬래시+스택형) 2026-12-26 사용자 선택 */
+.bobos-logo{display:inline-flex;flex-direction:column;align-items:flex-start;gap:5px;line-height:1;white-space:nowrap;text-decoration:none;vertical-align:middle}
+.bobos-big{font-size:27px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.bobos-grad{background:linear-gradient(90deg,#0052CC,#00B8D9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bobos-slash{color:#00B8D9;font-weight:900;margin-left:3px}
+.bobos-under{display:flex;align-items:center;gap:8px}
+.bobos-line{height:3px;width:34px;flex:none;border-radius:2px;background:linear-gradient(90deg,#0052CC,#00B8D9)}
+.bobos-sys2{font-size:10.5px;font-weight:800;letter-spacing:.48em;color:#2E7CD6}
+.bobos-logo-sm{gap:3px;margin-right:12px}
+.bobos-logo-sm .bobos-big{font-size:16px}
+.bobos-logo-sm .bobos-line{height:2px;width:20px}
+.bobos-logo-sm .bobos-sys2{font-size:7px;letter-spacing:.42em}
+.bobos-foot{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+@media(max-width:640px){.bobos-big{font-size:22px}.bobos-sys2{font-size:9px;letter-spacing:.4em}.bobos-logo-sm .bobos-big{font-size:16px}}
 </style>
 </head>
 <body>
-<nav class="top"><div class="in"><a class="brand" href="./">BOBOS <em>Hub</em></a><div class="links"><a href="#apps">대표 앱</a><a href="#tools">도구</a><a href="#spaces">스페이스 앱</a><a href="https://t.me/bobo3000s" target="_blank" rel="noopener" data-track="telegram">텔레그램</a></div></div></nav>
+<nav class="top"><div class="in"><a class="brand" href="./" aria-label="BOBOS SYSTEMS 허브"><span class="bobos-logo"><span class="bobos-big"><span class="bobos-grad">BOBOS</span><span class="bobos-slash">/</span></span><span class="bobos-under"><span class="bobos-line"></span><span class="bobos-sys2">SYSTEMS</span></span></span></a><div class="links"><a href="#apps">대표 앱</a><a href="#tools">도구</a><a href="#spaces">스페이스 앱</a><a href="https://t.me/bobo3000s" target="_blank" rel="noopener" data-track="telegram">텔레그램</a></div></div></nav>
 <header><div class="wrap">
 <div class="label">BOBOS SYSTEMS / 2026.12</div>
 <h1>BOBOS <span class="thin">Hub.</span></h1>
@@ -200,7 +214,7 @@ footer a{color:var(--acc);font-weight:600}
 
 <footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%">
 <span>연결 버튼은 날짜와 유입 경로별 클릭 수만 집계합니다.</span>
-<span>© 보보의 영역전개 · <a href="https://t.me/bobo3000s" target="_blank" rel="noopener" data-track="telegram">t.me/bobo3000s</a></span>
+<div class="bobos-foot"><span class="bobos-logo bobos-logo-sm"><span class="bobos-big"><span class="bobos-grad">BOBOS</span><span class="bobos-slash">/</span></span><span class="bobos-under"><span class="bobos-line"></span><span class="bobos-sys2">SYSTEMS</span></span></span><span>© 보보의 영역전개</span> · <a href="https://t.me/bobo3000s" target="_blank" rel="noopener" data-track="telegram">t.me/bobo3000s</a></div>
 <span id="views"></span>
 </div></footer>
 <script>
