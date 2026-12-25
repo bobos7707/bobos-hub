@@ -5,64 +5,76 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BOBOS Hub · 보보의 영역전개</title>
 <meta name="description" content="보보스가 만들고 운영하는 앱·도구·시스템의 메인 허브. 연금 포털, 하이퍼리퀴드 고수 지갑 트래커, 디젠봇 신호 시스템 등.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-:root{--bg:#0b0d12;--panel:#12151d;--panel2:#171b26;--line:#232838;--text:#e8eaf0;--mut:#9aa3b5;--acc:#f5c518;--acc2:#4cc2ff}
+:root{--bg:#F8F8F6;--card:#FFFFFF;--ink:#0A0D12;--body:#414A56;--mut:#606975;--line:rgba(10,13,18,.09);--acc:#0052CC;--shadow:0 16px 38px -19px rgba(10,25,50,.19);--glass:rgba(248,248,246,.72);--chip:#EFF3F8}
+@media(prefers-color-scheme:dark){:root{--bg:#07090D;--card:#0E1218;--ink:#F2F5F9;--body:#C3CBD6;--mut:#8A94A3;--line:rgba(255,255,255,.09);--acc:#4C9AFF;--shadow:0 16px 38px -19px rgba(0,0,0,.6);--glass:rgba(7,9,13,.72);--chip:#141B26}}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;line-height:1.55}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--body);font-family:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header{padding:64px 0 40px;background:radial-gradient(900px 420px at 20% -10%,rgba(245,197,24,.14),transparent 60%),radial-gradient(800px 400px at 90% 0%,rgba(76,194,255,.12),transparent 60%)}
-.label{font-size:12px;letter-spacing:.28em;color:var(--acc);font-weight:700}
-h1{font-size:clamp(44px,8vw,84px);font-weight:900;letter-spacing:-.02em;margin:10px 0 6px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,5.4vw,92px)}
+nav.top{position:sticky;top:0;z-index:50;background:var(--glass);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1280px;margin:0 auto;padding:14px clamp(20px,5.4vw,92px);display:flex;justify-content:space-between;align-items:center;gap:16px}
+nav.top .brand{font-weight:800;color:var(--ink);letter-spacing:-.01em;font-size:17px}
+nav.top .brand em{font-style:normal;color:var(--acc)}
+nav.top .links{display:flex;gap:22px;font-size:14px;font-weight:600;color:var(--mut)}
+nav.top .links a:hover{color:var(--acc)}
+header{padding:clamp(56px,9vw,110px) 0 clamp(36px,5vw,64px)}
+.label{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.24em;color:var(--acc);font-weight:700}
+h1{font-size:clamp(46px,8vw,92px);font-weight:800;letter-spacing:-.03em;line-height:1.02;color:var(--ink);margin:14px 0 16px}
 h1 .thin{color:var(--mut);font-weight:300}
-.lede{font-size:clamp(16px,2.4vw,20px);color:var(--mut);max-width:720px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
-.stat b{display:block;font-size:30px;font-weight:900}
-.stat span{font-size:12px;letter-spacing:.14em;color:var(--mut)}
-section{padding:44px 0 8px}
+.lede{font-size:clamp(17px,2.4vw,22px);color:var(--body);max-width:760px;line-height:1.55}
+section{padding:clamp(36px,5vw,60px) 0 8px}
 .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
-.sec-head h2{font-size:28px;font-weight:900}
-.sec-head .n{color:var(--acc);font-weight:900;font-size:28px}
-.sec-sub{color:var(--mut);margin-bottom:20px;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
-.card:hover{transform:translateY(-3px);border-color:#39415c}
-.thumb{height:140px;position:relative;display:flex;align-items:flex-end;padding:14px}
-.thumb .big{font-size:34px;font-weight:900;letter-spacing:-.01em;text-shadow:0 2px 14px rgba(0,0,0,.55)}
-.badge{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:4px 9px;border-radius:999px}
-.badge.live{background:var(--acc);color:#141414;border-color:var(--acc)}
-.t1{background:linear-gradient(135deg,#3a2c00,#f5c518 130%)}
-.t2{background:linear-gradient(135deg,#06283d,#4cc2ff 140%)}
-.t3{background:linear-gradient(135deg,#2b1035,#b06ee8 140%)}
-.t4{background:linear-gradient(135deg,#101418,#5b6b7a 130%)}
-.card .body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.kicker{font-size:11px;letter-spacing:.16em;color:var(--mut);font-weight:700}
-.card h3{font-size:19px;font-weight:800}
-.card p{font-size:14px;color:var(--mut);flex:1}
-.go{font-size:13px;font-weight:800;color:var(--acc2)}
+.sec-head h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.sec-head .n{font-family:"JetBrains Mono",monospace;color:var(--acc);font-weight:700;font-size:15px;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 11px}
+.sec-sub{color:var(--mut);margin-bottom:24px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:clamp(16px,1.65vw,26px)}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:30px 0 48px;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:var(--acc);font-weight:600}
+
+.stats{display:flex;flex-wrap:wrap;gap:0;margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{flex:1;min-width:150px;padding:20px 22px 20px 0}
+.stat b{display:block;font-family:"JetBrains Mono",monospace;font-size:clamp(28px,3.6vw,40px);font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.stat span{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.18em;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px)}
+.thumb{height:168px;position:relative;display:flex;align-items:flex-end;padding:18px}
+.thumb .big{font-size:36px;font-weight:800;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.4)}
+.badge{position:absolute;top:14px;left:14px;background:rgba(10,13,18,.55);backdrop-filter:blur(6px);color:#fff;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.08em;padding:5px 11px;border-radius:999px}
+.badge.live{background:var(--acc);color:#fff}
+.t1{background:linear-gradient(135deg,#0A2A5E,#0052CC 130%)}
+.t2{background:linear-gradient(135deg,#06303D,#0E7C86 140%)}
+.t3{background:linear-gradient(135deg,#2B1035,#7C3AED 140%)}
+.t4{background:linear-gradient(135deg,#14181F,#4A5568 130%)}
+.card .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;color:var(--mut);font-weight:700}
+.card h3{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.card p{font-size:14.5px;color:var(--body);flex:1}
+.go{font-size:13.5px;font-weight:800;color:var(--acc)}
 .go.off{color:var(--mut)}
-.tool{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;transition:transform .15s,border-color .15s}
-.tool:hover{transform:translateY(-3px);border-color:#39415c}
-.tool .cat{font-size:11px;letter-spacing:.16em;color:var(--acc);font-weight:800}
-.tool h3{font-size:17px;font-weight:800}
-.tool p{font-size:14px;color:var(--mut);flex:1}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);transition:transform .18s}
+.tool:hover{transform:translateY(-4px)}
+.tool .cat{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;color:var(--acc);font-weight:700}
+.tool h3{font-size:17.5px;font-weight:800;color:var(--ink)}
+.tool p{font-size:14.5px;color:var(--body);flex:1}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--mut)}
-.play{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:22px}
-.play ol{margin:10px 0 0 20px;color:var(--mut);font-size:14px;display:grid;gap:8px}
-.play b{color:var(--text)}
-.channels{display:grid;gap:10px}
-.ch{display:flex;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:border-color .15s}
-.ch:hover{border-color:#39415c}
-.ch b{font-size:16px}
-.ch span{color:var(--mut);font-size:13px}
-footer{margin-top:56px;border-top:1px solid var(--line);padding:28px 0 44px;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-footer a{color:var(--acc2)}
-@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.tag{font-size:11.5px;border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:3px 10px;color:var(--mut);font-weight:600}
+.play{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow)}
+.play ol{margin:10px 0 0 20px;color:var(--body);font-size:15px;display:grid;gap:9px}
+.play b{color:var(--ink)}
+.channels{display:grid;gap:12px}
+.ch{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;box-shadow:var(--shadow);transition:transform .18s}
+.ch:hover{transform:translateY(-2px)}
+.ch b{font-size:16.5px;color:var(--ink)}
+.ch span{color:var(--mut);font-size:13.5px;font-family:"JetBrains Mono",monospace}
+@media(max-width:640px){.stat{min-width:45%}nav.top .links{gap:14px;font-size:13px}}
 </style>
 </head>
 <body>
+<nav class="top"><div class="in"><a class="brand" href="./">BOBOS <em>Hub</em></a><div class="links"><a href="#apps">대표 앱</a><a href="#tools">도구</a><a href="#spaces">스페이스 앱</a><a href="stats.html">통계</a><a href="https://t.me/bobo3000s" target="_blank" rel="noopener" data-track="telegram">텔레그램</a></div></div></nav>
 <header><div class="wrap">
 <div class="label">BOBOS SYSTEMS / 2026.12</div>
 <h1>BOBOS <span class="thin">Hub.</span></h1>
@@ -76,7 +88,7 @@ footer a{color:var(--acc2)}
 </div></header>
 
 <section><div class="wrap">
-<div class="sec-head"><h2>대표 앱</h2><span class="n">4</span></div>
+<div class="sec-head"><h2 id="apps">대표 앱</h2><span class="n">4</span></div>
 <p class="sec-sub">브라우저에서 바로 열리는 공개 앱과 개발 중인 프로젝트</p>
 <div class="grid">
 <a class="card" href="https://bobos7707.github.io/my-pension/" target="_blank" rel="noopener" data-track="pension">
@@ -106,7 +118,7 @@ footer a{color:var(--acc2)}
 </div></section>
 
 <section><div class="wrap">
-<div class="sec-head"><h2>도구 &amp; 시스템</h2><span class="n">10</span></div>
+<div class="sec-head"><h2 id="tools">도구 &amp; 시스템</h2><span class="n">10</span></div>
 <p class="sec-sub">매일 돌아가는 자동화와 분석 시스템 (일부는 비공개 운영)</p>
 <div class="grid">
 <div class="tool"><div class="cat">신호 시스템</div><h3>디젠봇 신호 시스템</h3><p>홀더 가속·시청자 급등·채널 겹침을 실시간으로 포착하는 토큰 신호 파이프라인. 신호 기록은 영구 보존하고 섀도우로 검증합니다.</p><div class="tags"><span class="tag">실시간 감지</span><span class="tag">섀도우 검증</span></div></div>
@@ -123,7 +135,7 @@ footer a{color:var(--acc2)}
 </div></section>
 
 <section><div class="wrap">
-<div class="sec-head"><h2>스페이스 앱</h2><span class="n">56</span></div>
+<div class="sec-head"><h2 id="spaces">스페이스 앱</h2><span class="n">56</span></div>
 <p class="sec-sub">카리나와 만든 개인 앱들. 공개 링크가 있는 것만 바로 열리고, 나머지는 개인 앱으로 운영 중입니다</p>
 
 <h3 style="margin:18px 0 12px">사진 · 영상</h3>
