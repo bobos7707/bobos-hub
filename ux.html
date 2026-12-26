@@ -76,11 +76,42 @@ a.tool .tag{color:var(--acc);text-decoration:underline;text-underline-offset:4px
 .bobos-logo-sm .bobos-big{font-size:16px}
 .bobos-logo-sm .bobos-line{width:24px}
 .bobos-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+/* 버전 비교 (2026-12-26 사용자 지시 "비교할수있게 넣어줘") */
+.cmp{padding-top:16px}
+.cmp-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmp-bar .t{font-size:14px;font-weight:800;color:var(--ink);margin-right:8px}
+.cmp-bar .hint{font-size:12px;color:var(--mut)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg a,.seg span,.seg button{font:inherit;font-size:14px;font-weight:700;padding:8px 16px;color:var(--body);background:transparent;border:0;text-decoration:none}
+.seg button{cursor:pointer}
+.seg a:hover,.seg button:hover{color:var(--acc)}
+.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.seg .on{background:#0052CC;color:#fff}
+.cmp-panel{margin-top:16px}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cmp-col h3{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.cmp-col h3 a{font-size:12px;font-weight:700;margin-left:8px}
+.cmp-col iframe{width:100%;height:720px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+[hidden]{display:none!important}
+body.embed .cmp,body.embed nav.top{display:none}
+@media(max-width:900px){.cmp-grid{grid-template-columns:1fr}.cmp-col iframe{height:560px}}
 @media(max-width:640px){.wrap,nav.top .in{padding-left:16px;padding-right:16px}.stat{min-width:45%}}
 </style>
 </head>
 <body>
-<nav class="top"><div class="in"><a class="brand" href="./" aria-label="BOBOS SYSTEMS 허브"><span class="bobos-logo"><span class="bobos-big"><span class="bobos-grad">BOBOS</span><span class="bobos-slash">/</span></span><span class="bobos-under"><span class="bobos-line"></span><span class="bobos-sys2">SYSTEMS</span></span></span></a><div class="links"><a href="#apps">대표 앱</a><a href="#tools">도구</a><a href="#spaces">스페이스 앱</a><a href="https://t.me/bobo3000s" target="_blank" rel="noopener" data-track="telegram">텔레그램</a></div></div></nav>
+<nav class="top"><div class="in"><a class="brand" href="./" aria-label="BOBOS SYSTEMS 허브"><span class="bobos-logo"><span class="bobos-big"><span class="bobos-grad">BOBOS</span><span class="bobos-slash">/</span></span><span class="bobos-under"><span class="bobos-line"></span><span class="bobos-sys2">SYSTEMS</span></span></span></a><div class="links"><a href="#apps">대표 앱</a><a href="#tools">도구</a><a href="#spaces">스페이스 앱</a><a href="./">기존 버전</a><a href="https://t.me/bobo3000s" target="_blank" rel="noopener" data-track="telegram">텔레그램</a></div></div></nav>
+<div class="wrap cmp" id="compare">
+<div class="cmp-bar"><span class="t">버전 비교</span>
+<div class="seg" role="group" aria-label="버전 전환"><a href="./">기존 버전</a><span class="on" aria-current="page">UX 버전</span><button type="button" id="cmpBtn" aria-expanded="false" aria-controls="cmpPanel">나란히 비교</button></div>
+<span class="hint">같은 내용을 기존 디자인과 UX 규칙 디자인으로 나란히 봅니다.</span>
+</div>
+<div class="cmp-panel" id="cmpPanel" hidden>
+<div class="cmp-grid">
+<div class="cmp-col"><h3>기존 버전<a href="./" target="_blank" rel="noopener">새 창으로 열기</a></h3><iframe id="cmpOld" title="기존 BOBOS Hub" loading="lazy"></iframe></div>
+<div class="cmp-col"><h3>UX 규칙 버전<a href="ux.html" target="_blank" rel="noopener">새 창으로 열기</a></h3><iframe id="cmpUx" title="UX 규칙 버전 BOBOS Hub" loading="lazy"></iframe></div>
+</div>
+</div>
+</div>
 <header><div class="wrap">
 <div class="label">BOBOS SYSTEMS / 2026.12</div>
 <h1>BOBOS Hub <span class="thin">UX 규칙 버전</span></h1>
@@ -249,6 +280,18 @@ else{localStorage.setItem(k,t);v.innerHTML='조회수 <img alt="조회수" style
   },true);
 })();
 </script>
+<script>
+(function(){
+  if(new URLSearchParams(location.search).has("embed")){document.body.classList.add("embed");return;}
+  var btn=document.getElementById("cmpBtn"),panel=document.getElementById("cmpPanel"),loaded=false;
+  function open(){
+    panel.hidden=false;btn.setAttribute("aria-expanded","true");btn.textContent="비교 닫기";
+    if(!loaded){document.getElementById("cmpOld").src="./";document.getElementById("cmpUx").src="ux.html?embed=1";loaded=true;}
+  }
+  function close(){panel.hidden=true;btn.setAttribute("aria-expanded","false");btn.textContent="나란히 비교";}
+  btn.addEventListener("click",function(){panel.hidden?open():close();});
+  if(location.hash==="#compare")open();
+})();
+</script>
 </body>
-</html>
 </html>
