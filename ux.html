@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOBOS Hub UX 규칙 버전 · 보보의 영역전개</title>
+<meta name="description" content="BOBOS Hub를 UX 규칙(하이어라키·그리드·레디어스·대비·타입/스페이싱 스케일·어포던스)으로 다시 입힌 분리 버전.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--bg:#F8F8F6;--card:#FFFFFF;--ink:#0A0D12;--body:#333D49;--mut:#4A5568;--line:#C9D2DE;--acc:#0052CC;--chip:#EFF3F8}
+@media(prefers-color-scheme:dark){:root{--bg:#07090D;--card:#0E1218;--ink:#F2F5F9;--body:#D6DEE8;--mut:#A8B4C4;--line:#3A4656;--acc:#7AB3FF;--chip:#141B26}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--body);font-family:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:16px;line-height:1.5}
+a{color:var(--acc);text-decoration:underline;text-underline-offset:4px}
+.wrap{max-width:1216px;margin:0 auto;padding:0 32px}
+nav.top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1216px;margin:0 auto;padding:16px 32px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+nav.top .links{display:flex;gap:24px;font-size:14px;font-weight:700}
+header{padding:64px 0 32px}
+.label{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.16em;color:var(--acc);font-weight:700}
+h1{font-size:24px;font-weight:800;color:var(--ink);margin:16px 0}
+h1 .thin{color:var(--mut);font-weight:400;font-size:20px}
+.lede{font-size:16px;max-width:768px}
+section{padding:32px 0 8px}
+.sec-head{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.sec-head h2{font-size:20px;font-weight:800;color:var(--ink)}
+.sec-head .n{font-family:"JetBrains Mono",monospace;color:var(--ink);font-weight:700;font-size:12px;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:8px 16px}
+.sec-sub{color:var(--mut);margin-bottom:24px;font-size:14px}
+.sub-h{font-size:16px;font-weight:800;color:var(--ink);margin:32px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(256px,1fr));gap:16px}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:24px 0 48px;color:var(--mut);font-size:12px}
+.stats{display:flex;flex-wrap:wrap;margin-top:32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{flex:1;min-width:160px;padding:16px 16px 16px 0}
+.stat b{display:block;font-family:"JetBrains Mono",monospace;font-size:24px;font-weight:700;color:var(--ink)}
+.stat span{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.16em;color:var(--mut)}
+.card,.tool,.play,.ch{background:var(--card);border:1px solid var(--line);border-radius:12px}
+a.card,a.tool,a.ch{text-decoration:none;color:var(--body)}
+a.card:hover,a.tool:hover,a.ch:hover{border-color:var(--acc)}
+a.card:focus-visible,a.tool:focus-visible,a.ch:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.card{overflow:hidden;display:flex;flex-direction:column}
+.thumb{min-height:128px;position:relative;display:flex;align-items:flex-end;padding:16px}
+.thumb .big{font-size:24px;font-weight:800;color:#fff}
+.badge{position:absolute;top:16px;left:16px;background:rgba(10,13,18,.72);color:#fff;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;padding:8px 16px;border-radius:12px}
+.badge.live{background:#0052CC;color:#fff}
+.t1{background:linear-gradient(135deg,#0A2A5E,#0052CC)}
+.t2{background:linear-gradient(135deg,#06303D,#0E7C86)}
+.t3{background:linear-gradient(135deg,#2B1035,#7C3AED)}
+.t4{background:linear-gradient(135deg,#14181F,#4A5568)}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.kicker,.tool .cat{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.16em;color:var(--mut);font-weight:700}
+.card h3{font-size:20px;font-weight:800;color:var(--ink)}
+.tool h3{font-size:16px;font-weight:800;color:var(--ink)}
+.card p,.tool p{font-size:14px;flex:1}
+.go{font-size:14px;font-weight:800;color:#fff;background:#0052CC;border-radius:12px;padding:8px 16px;align-self:flex-start;text-decoration:none}
+.go.off{color:var(--mut);background:transparent;border:1px solid var(--line);font-weight:700}
+.tool{padding:16px;display:flex;flex-direction:column;gap:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:12px;border:1px solid var(--line);background:var(--chip);border-radius:12px;padding:8px 16px;color:var(--body);font-weight:600}
+a.tool .tag{color:var(--acc);text-decoration:underline;text-underline-offset:4px}
+.play{padding:24px}
+.play ol{margin:8px 0 0 24px;font-size:14px;display:grid;gap:8px}
+.play b{color:var(--ink)}
+.channels{display:grid;gap:16px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px;flex-wrap:wrap}
+.ch b{font-size:16px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.ch span{color:var(--mut);font-size:12px;font-family:"JetBrains Mono",monospace}
+.bobos-logo{display:inline-flex;flex-direction:column;align-items:flex-start;gap:8px;line-height:1;white-space:nowrap;text-decoration:none}
+.bobos-big{font-size:24px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.bobos-grad{background:linear-gradient(90deg,#0052CC,#00B8D9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bobos-slash{color:#00B8D9;font-weight:900;margin-left:8px}
+.bobos-under{display:flex;align-items:center;gap:8px}
+.bobos-line{height:8px;width:32px;flex:none;border-radius:12px;background:linear-gradient(90deg,#0052CC,#00B8D9)}
+.bobos-sys2{font-size:12px;font-weight:800;letter-spacing:.48em;color:var(--acc)}
+.bobos-logo-sm .bobos-big{font-size:16px}
+.bobos-logo-sm .bobos-line{width:24px}
+.bobos-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+@media(max-width:640px){.wrap,nav.top .in{padding-left:16px;padding-right:16px}.stat{min-width:45%}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="in"><a class="brand" href="./" aria-label="BOBOS SYSTEMS 허브"><span class="bobos-logo"><span class="bobos-big"><span class="bobos-grad">BOBOS</span><span class="bobos-slash">/</span></span><span class="bobos-under"><span class="bobos-line"></span><span class="bobos-sys2">SYSTEMS</span></span></span></a><div class="links"><a href="#apps">대표 앱</a><a href="#tools">도구</a><a href="#spaces">스페이스 앱</a><a href="https://t.me/bobo3000s" target="_blank" rel="noopener" data-track="telegram">텔레그램</a></div></div></nav>
+<header><div class="wrap">
+<div class="label">BOBOS SYSTEMS / 2026.12</div>
+<h1>BOBOS Hub <span class="thin">UX 규칙 버전</span></h1>
+<p class="lede">보보스가 직접 만들고 매일 돌리는 앱·도구·시스템의 메인 허브의 UX 규칙 버전입니다. 비주얼 하이어라키·16px 그리드·보더 레디어스 12px·명도 대비 4.5:1·타입 스케일 24/20/16/14/12·스페이싱 8의 배수·어포던스 규칙으로 다시 입혔습니다. 연금 설계부터 고수 지갑 추적, 신호 시스템까지 — 가설을 데이터로 검증해 배포합니다.</p>
+<div class="stats">
+<div class="stat"><b>2</b><span>LIVE WEB APPS</span></div>
+<div class="stat"><b>10+</b><span>TOOLS &amp; SYSTEMS</span></div>
+<div class="stat"><b>24/7</b><span>WALLET WATCH</span></div>
+<div class="stat"><b>0</b><span>INSTALL NEEDED</span></div>
+</div>
+</div></header>
+
+<section><div class="wrap">
+<div class="sec-head"><h2 id="apps">대표 앱</h2><span class="n">4</span></div>
+<p class="sec-sub">브라우저에서 바로 열리는 공개 앱과 개발 중인 프로젝트</p>
+<div class="grid">
+<a class="card" href="https://bobos7707.github.io/my-pension/" target="_blank" rel="noopener" data-track="pension">
+<div class="thumb t1"><span class="badge live">LIVE · 2026.12</span><span class="big">나의 연금</span></div>
+<div class="body"><div class="kicker">PENSION PORTAL</div><h3>나의 연금 포털</h3>
+<p>퇴직연금 ETF 1,200여 종목을 한도(70%/100%)까지 확인해 조합을 찾고, 분기 스윙 규칙과 전략 백테스트까지 한 화면에서 봅니다. 평일 장 마감 후 자동 업데이트.</p>
+<span class="go">열어보기 ↗</span></div></a>
+
+<a class="card" href="https://bobos7707.github.io/hl-tracker-bobos/" target="_blank" rel="noopener" data-track="hl-tracker">
+<div class="thumb t2"><span class="badge live">LIVE · 1H UPDATE</span><span class="big">고수 지갑</span></div>
+<div class="body"><div class="kicker">HYPERLIQUID TRACKER</div><h3>하이퍼리퀴드 고수 지갑 트래커</h3>
+<p>선별한 고수 지갑 18개의 포지션과 카피 섀도우 성적을 공개합니다. 숏만 고정 단위 장부까지, 판정 기준을 먼저 정하고 숫자로 검증합니다.</p>
+<span class="go">열어보기 ↗</span></div></a>
+
+<div class="card">
+<div class="thumb t3"><span class="badge">PRIVATE APP</span><span class="big">필름 스냅</span></div>
+<div class="body"><div class="kicker">AI PHOTO STUDIO</div><h3>필름 스냅 사진 생성</h3>
+<p>요청을 제출하면 실제로 이미지가 생성돼 히스토리와 라이브러리에 쌓이는 개인용 AI 사진 스튜디오. 필름 카메라 감성의 스냅을 만듭니다.</p>
+<span class="go off">비공개 운영 중</span></div></div>
+
+<div class="card">
+<div class="thumb t4"><span class="badge">IN DEVELOPMENT</span><span class="big">Gangnam<br>Blackout</span></div>
+<div class="body"><div class="kicker">UE5.9 · SINGLE FPS</div><h3>GangnamBlackout</h3>
+<p>장대비 속 강남역, 정전이 무기가 되는 실사 싱글플레이 FPS 미션. Unreal Engine 5.9로 에이전트와 함께 개발 중입니다.</p>
+<span class="go off">개발 중</span></div></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><h2 id="tools">도구 &amp; 시스템</h2><span class="n">11</span></div>
+<p class="sec-sub">매일 돌아가는 자동화와 분석 시스템 (일부는 비공개 운영)</p>
+<div class="grid">
+<div class="tool"><div class="cat">신호 시스템</div><h3>디젠봇 신호 시스템</h3><p>홀더 가속·시청자 급등·채널 겹침을 실시간으로 포착하는 토큰 신호 파이프라인. 신호 기록은 영구 보존하고 섀도우로 검증합니다.</p><div class="tags"><span class="tag">실시간 감지</span><span class="tag">섀도우 검증</span></div></div>
+<div class="tool"><div class="cat">지갑 분석</div><h3>하이퍼리퀴드 지갑 탐색기</h3><p>후보 465개 지갑의 건당 수익·기간별 승률·최근거래 활성도를 한 표에서 비교하고 추적 후보를 골라냅니다.</p><div class="tags"><span class="tag">스크리닝</span><span class="tag">승률 1/7/14/30일</span></div></div>
+<div class="tool"><div class="cat">섀도우</div><h3>TOP10 동적 따라가기</h3><p>건당·승률·활성도 합산 상위 10개 지갑만 매일 재선정해 따라가는 페이퍼 섀도우. 멤버 교체와 진입을 텔레그램으로 알립니다.</p><div class="tags"><span class="tag">매일 재선정</span><span class="tag">페이퍼</span></div></div>
+<div class="tool"><div class="cat">감시</div><h3>고수 지갑 24/7 감시</h3><p>새 포지션·방향 전환·분할 매매(TWAP) 시작을 30초~3분 간격으로 감시해 텔레그램으로 바로 알립니다.</p><div class="tags"><span class="tag">텔레그램 알림</span><span class="tag">TWAP 추적</span></div></div>
+<div class="tool"><div class="cat">아비트라지</div><h3>갭 레이더</h3><p>현물이 선물보다 비싼 갭을 15분마다 기록하는 실험 레이더. 살 수 있는 갭만 골라 모의거래로 판정합니다.</p><div class="tags"><span class="tag">모의거래</span><span class="tag">사전등록 판정</span></div></div>
+<div class="tool"><div class="cat">연금 분석</div><h3>연금 ETF 공식 확인</h3><p>운용사 공식 화면에서 퇴직연금 가능 여부와 한도를 종목별로 확인해 데이터에 반영하는 검증 파이프라인.</p><div class="tags"><span class="tag">518종목 확인</span><span class="tag">출처 기록</span></div></div>
+<div class="tool"><div class="cat">자동 요약</div><h3>AI News 자동 요약</h3><p>매일 아침 AI 소식을 모아 핵심만 추려 텔레그램과 카카오톡으로 보내는 자동 브리핑.</p><div class="tags"><span class="tag">매일 08:00</span><span class="tag">미디어 첨부</span></div></div>
+<div class="tool"><div class="cat">AI 에이전트</div><h3>카리나 (Muse)</h3><p>이 허브를 포함해 앱 개발·데이터 분석·감시·요약을 함께 하는 개인 AI 에이전트. PC 실측 숫자로 보고합니다.</p><div class="tags"><span class="tag">병렬 에이전트</span><span class="tag">실측 보고</span></div></div>
+<div class="tool"><div class="cat">백테스트</div><h3>전략 검증 랩</h3><p>아이디어마다 사전등록 판정 기준을 정하고 기간 분리·비용 반영·상위 제외까지 통과해야 채택하는 검증 체계.</p><div class="tags"><span class="tag">건당 기대값</span><span class="tag">기간 분리</span></div></div>
+<div class="tool"><div class="cat">미국 주식</div><h3>미국 주식 분석</h3><p>SPX·QQQ·NVDA 등 주요 종목의 감마/GEX 레벨(콜 월·풋 월·제로 감마), 다크풀 비중, 섹터 상대강도, 실적·경제지표 이벤트 캘린더를 한 화면에서 봅니다. 무료 지연 데이터로 평일 하루 두 번 갱신합니다.</p><div class="tags"><span class="tag">개인 앱</span><span class="tag">GEX 레벨</span><span class="tag">다크풀</span></div></div>
+<div class="tool"><div class="cat">대시보드</div><h3>테일 허브</h3><p>집 PC에서 도는 대시보드들을 한곳에 모아 상태 점과 함께 보여주는 개인용 관제 화면.</p><div class="tags"><span class="tag">실시간 상태</span><span class="tag">비공개</span></div></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><h2 id="spaces">스페이스 앱</h2><span class="n">56</span></div>
+<p class="sec-sub">카리나와 만든 개인 앱들. 공개 링크가 있는 것만 바로 열리고, 나머지는 개인 앱으로 운영 중입니다</p>
+
+<h3 class="sub-h">사진 · 영상</h3>
+<div class="grid">
+<div class="tool"><div class="cat">개인 앱</div><h3>필름 스냅 사진 생성</h3><p>요청 제출하면 실제로 생성되는 AI 필름 스냅 스튜디오.</p><div class="tags"><span class="tag">개인 앱</span></div></div>
+<a class="tool" href="https://muse.ai/s/ai-dotae-yeongsang-yoyag-yxv72dxmfn8zxs/CFuBCttRoMf0Phieft3romrhcEI-oywiYNJ-LG_50eQ" target="_blank" rel="noopener" data-track="ai-video"><div class="cat">공개 링크</div><h3>AI 도태 영상 요약</h3><p>영상 내용과 댓글 핵심을 정리한 요약 페이지.</p><div class="tags"><span class="tag">열어보기 ↗</span></div></a>
+</div>
+
+<h3 class="sub-h">트레이딩 대시보드</h3>
+<div class="grid">
+<a class="tool" href="https://muse.ai/s/gosu-jigab-alrim-xer77mxxxt09gxo/A3hTPPU7hqMO3OBtqh4DLBa1z7wp72OFO87UNzqke30" target="_blank" rel="noopener" data-track="gosu-alert"><div class="cat">공개 링크</div><h3>고수 지갑 알림</h3><p>하이퍼리퀴드 고수 지갑 추적 화면.</p><div class="tags"><span class="tag">열어보기 ↗</span></div></a>
+<div class="tool"><div class="cat">개인 앱</div><h3>고수 지갑 알림 실시간</h3><p>카피 섀도우 실시간 현황판.</p><div class="tags"><span class="tag">개인 앱</span></div></div>
+<div class="tool"><div class="cat">개인 앱</div><h3>하리 지갑 탐색기</h3><p>지갑 스크리닝·추적 후보 탐색.</p><div class="tags"><span class="tag">개인 앱</span></div></div>
+<div class="tool"><div class="cat">개인 앱</div><h3>New Pair 전략 대시보드</h3><p>뉴페어 전략 섀도우 성적과 전방 비교.</p><div class="tags"><span class="tag">개인 앱</span></div></div>
+<div class="tool"><div class="cat">개인 앱</div><h3>New Pair BNB 전략 대시보드</h3><p>BNB 체인 뉴페어 전략 현황.</p><div class="tags"><span class="tag">개인 앱</span></div></div>
+<div class="tool"><div class="cat">개인 앱</div><h3>전략별 백테스트 총정리</h3><p>아이디어별 백테스트 판정 총정리.</p><div class="tags"><span class="tag">개인 앱</span></div></div>
+<div class="tool"><div class="cat">개인 앱</div><h3>degen-bot 모니터</h3><p>디젠봇 가동 상태 모니터.</p><div class="tags"><span class="tag">개인 앱</span></div></div>
+<div class="tool"><div class="cat">개인 앱</div><h3>대시보드 링크</h3><p>개인 대시보드 주소 모음.</p><div class="tags"><span class="tag">개인 앱</span></div></div>
+</div>
+
+<h3 class="sub-h">생활</h3>
+<div class="grid">
+<div class="tool"><div class="cat">개인 앱</div><h3>일정관리 대시보드</h3><p>일정과 할 일을 한눈에 보는 생활 대시보드.</p><div class="tags"><span class="tag">개인 앱</span></div></div>
+<div class="tool"><div class="cat">개인 앱</div><h3>소비/지출 관리</h3><p>소비 내역과 지출 흐름 관리.</p><div class="tags"><span class="tag">개인 앱</span></div></div>
+<div class="tool"><div class="cat">개인 앱</div><h3>bobos OS</h3><p>개인 작업 공간을 모은 홈 화면.</p><div class="tags"><span class="tag">개인 앱</span></div></div>
+<div class="tool"><div class="cat">개인 앱</div><h3>보보스's Muse Dash</h3><p>Muse 사용 현황 대시보드.</p><div class="tags"><span class="tag">개인 앱</span></div></div>
+</div>
+
+<h3 class="sub-h">보고서 · 백테스트 아카이브</h3>
+<div class="grid">
+<a class="tool" href="https://muse.ai/s/html-bogoseo-mogrog-xlx06xurjxyx0xmdxp/yZx-ItEb3dl99_JigdpONPfjFCanZJIxZaEgsnaSs2Q" target="_blank" rel="noopener" data-track="reports"><div class="cat">공개 링크</div><h3>HTML 보고서 목록</h3><p>지금까지 만든 HTML 보고서 모음집.</p><div class="tags"><span class="tag">열어보기 ↗</span></div></a>
+<div class="tool"><div class="cat">개인 앱 · 30여 개</div><h3>백테스트 리포트 아카이브</h3><p>2배 이상 토큰 차트, 시청자 섀도우 A~G, 스캠 의심 토큰, 러너 등급별 분석 등 전략 검증 리포트 30여 개.</p><div class="tags"><span class="tag">개인 앱</span></div></div>
+<div class="tool"><div class="cat">개인 앱</div><h3>토큰 복기 리포트</h3><p>Agency·CLAUDIA·CRAWL·$HIGGS·$QI 등 개별 토큰 매매 복기.</p><div class="tags"><span class="tag">개인 앱</span></div></div>
+<div class="tool"><div class="cat">개인 앱</div><h3>D·F·G 일간·주간 보고서</h3><p>전략 갈래별 일간·주간 성적 보고서.</p><div class="tags"><span class="tag">개인 앱</span></div></div>
+<div class="tool"><div class="cat">개인 앱</div><h3>재귀학습 하네스 보고서</h3><p>자가학습 하네스 검증 결과 보고서.</p><div class="tags"><span class="tag">개인 앱</span></div></div>
+<div class="tool"><div class="cat">개인 앱</div><h3>Lazarus 토큰 보고서</h3><p>개별 토큰 심층 분석 보고서.</p><div class="tags"><span class="tag">개인 앱</span></div></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><h2>운영 원칙</h2><span class="n">PLAYBOOK</span></div>
+<p class="sec-sub">숫자를 믿기 전에 정하는 것들</p>
+<div class="play">
+<ol>
+<li><b>판정 기준 먼저.</b> 청산 건수와 건당 기대값 기준을 사전등록하고, 기준 전 숫자는 성과로 인용하지 않습니다.</li>
+<li><b>기간 분리 생존.</b> 최고 조합보다 앞/뒤 기간 모두 플러스인지를 봅니다. 승률보다 건당 기대값과 최대 손실이 먼저입니다.</li>
+<li><b>섀도우 먼저, 실전은 나중.</b> 청산 유동성이 검증되기 전 섀도우 절대금액은 상대 비교용으로만 씁니다.</li>
+<li><b>마이너스는 폐기 후보.</b> 덜 잃게 만드는 개선안은 전략이 아닙니다. 어떻게 해도 손실인 전략은 기록하고 접습니다.</li>
+</ol>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><h2>공식 채널</h2><span class="n">2</span></div>
+<p class="sec-sub">새 앱과 업데이트 소식</p>
+<div class="channels">
+<a class="ch" href="https://t.me/bobo3000s" target="_blank" rel="noopener" data-track="telegram"><b>텔레그램 · 보보의 영역전개</b><span>t.me/bobo3000s ↗</span></a>
+<a class="ch" href="https://github.com/bobos7707" target="_blank" rel="noopener" data-track="github"><b>GitHub · bobos7707</b><span>공개 앱 저장소 ↗</span></a>
+</div>
+</div></section>
+
+<footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;width:100%">
+<span>연결 버튼은 날짜와 유입 경로별 클릭 수만 집계합니다.</span>
+<div class="bobos-foot"><span class="bobos-logo bobos-logo-sm"><span class="bobos-big"><span class="bobos-grad">BOBOS</span><span class="bobos-slash">/</span></span><span class="bobos-under"><span class="bobos-line"></span><span class="bobos-sys2">SYSTEMS</span></span></span><span>© 보보의 영역전개</span> · <a href="https://t.me/bobo3000s" target="_blank" rel="noopener" data-track="telegram">t.me/bobo3000s</a></div>
+<span id="views"></span>
+</div></footer>
+<script>
+// 조회수: 같은 브라우저는 하루 1번만 셈
+(function(){var v=document.getElementById("views");var k="bobos-hub-views";var t=new Date().toDateString();
+if(localStorage.getItem(k)===t){v.textContent="조회수는 하루에 한 번만 셉니다";}
+else{localStorage.setItem(k,t);v.innerHTML='조회수 <img alt="조회수" style="vertical-align:middle" src="https://hits.sh/bobos7707.github.io/bobos-hub.svg?label=&color=16161a">';}})();
+</script>
+<script>
+// 클릭 통계: 날짜와 유입 경로별 클릭 수만 집계 (개인정보·IP 수집 없음) — 2026-12-26 카리나
+(function(){
+  var NS="bobos-hub-k7x9q2m4";
+  function src(){
+    var p=new URLSearchParams(location.search).get("src");
+    if(p) return p.toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20)||"etc";
+    var r=document.referrer;
+    if(!r) return "direct";
+    try{
+      var h=new URL(r).hostname;
+      if(h.indexOf("t.me")>=0||h.indexOf("telegram")>=0) return "tg";
+      if(h.indexOf("github")>=0) return "github";
+      if(h.indexOf("google")>=0) return "google";
+      if(h==="x.com"||h.indexOf("twitter")>=0) return "x";
+      if(h.indexOf("youtube")>=0||h.indexOf("youtu.be")>=0) return "youtube";
+      if(h===location.hostname) return "direct";
+    }catch(e){}
+    return "etc";
+  }
+  var s=src();
+  if(["tg","direct","github","google","x","youtube"].indexOf(s)<0) s="etc";
+  var d=new Date();
+  var ymd=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+  document.addEventListener("click",function(e){
+    var a=e.target.closest("[data-track]");
+    if(!a) return;
+    var btn=a.getAttribute("data-track");
+    [btn+"_"+s+"_"+ymd, btn+"_all_"+ymd, "all_"+s+"_"+ymd, "all_all_"+ymd].forEach(function(key){
+      fetch("https://abacus.jasoncameron.dev/hit/"+NS+"/"+key,{keepalive:true}).catch(function(){});
+    });
+  },true);
+})();
+</script>
+</body>
+</html>
+</html>
