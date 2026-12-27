@@ -47,6 +47,12 @@ a.card:hover,a.card:focus-visible{transform:translateY(-4px);border-color:var(--
 a.card,a.tool,a.ch{background:linear-gradient(180deg,var(--linked-bg),var(--card));border-color:var(--linked-line)}
 .thumb{height:168px;position:relative;display:flex;align-items:flex-end;padding:18px}
 .thumb .big{font-size:36px;font-weight:800;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.4)}
+/* 대표 앱 페이지 스냅샷 썸네일 (2026-12-27 사용자 지시) */
+.thumb img.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+.thumb:has(img.shot)::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,13,18,.04) 45%,rgba(10,13,18,.58))}
+.thumb .badge,.thumb .big{position:relative;z-index:1}
+a.card:hover .thumb img.shot{transform:scale(1.03)}
+.thumb img.shot{transition:transform .35s ease}
 .badge{position:absolute;top:14px;left:14px;background:rgba(10,13,18,.55);backdrop-filter:blur(6px);color:#fff;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.08em;padding:5px 11px;border-radius:999px}
 .badge.live{background:var(--acc);color:#fff}
 .t1{background:linear-gradient(135deg,#0A2A5E,#0052CC 130%)}
@@ -112,25 +118,25 @@ a.ch:hover,a.ch:focus-visible{transform:translateY(-2px);border-color:var(--acc)
 <p class="sec-sub">브라우저에서 바로 열리는 공개 앱과 개발 중인 프로젝트</p>
 <div class="grid">
 <a class="card" href="https://bobos7707.github.io/my-pension/" target="_blank" rel="noopener" data-track="pension">
-<div class="thumb t1"><span class="badge live">LIVE · 2026.12</span><span class="big">나의 연금</span></div>
+<div class="thumb t1"><img class="shot" src="assets/pension.jpg" alt="나의 연금 포털 화면 스냅샷" width="960" height="432" loading="lazy"><span class="badge live">LIVE · 2026.12</span><span class="big">나의 연금</span></div>
 <div class="body"><div class="kicker">PENSION PORTAL</div><h3>나의 연금 포털</h3>
 <p>퇴직연금 ETF 1,200여 종목을 한도(70%/100%)까지 확인해 조합을 찾고, 분기 스윙 규칙과 전략 백테스트까지 한 화면에서 봅니다. 평일 장 마감 후 자동 업데이트.</p>
 <span class="go">열어보기 ↗</span></div></a>
 
 <a class="card" href="https://bobos7707.github.io/hl-tracker-bobos/" target="_blank" rel="noopener" data-track="hl-tracker">
-<div class="thumb t2"><span class="badge live">LIVE · 1H UPDATE</span><span class="big">고수 지갑</span></div>
+<div class="thumb t2"><img class="shot" src="assets/tracker.jpg" alt="하이퍼리퀴드 고수 지갑 트래커 화면 스냅샷" width="960" height="432" loading="lazy"><span class="badge live">LIVE · 1H UPDATE</span><span class="big">고수 지갑</span></div>
 <div class="body"><div class="kicker">HYPERLIQUID TRACKER</div><h3>하이퍼리퀴드 고수 지갑 트래커</h3>
 <p>선별한 고수 지갑 18개의 포지션과 카피 섀도우 성적을 공개합니다. 숏만 고정 단위 장부까지, 판정 기준을 먼저 정하고 숫자로 검증합니다.</p>
 <span class="go">열어보기 ↗</span></div></a>
 
 <a class="card" href="https://bobos7707.github.io/hl-explorer/" target="_blank" rel="noopener" data-track="hl-explorer">
-<div class="thumb t5"><span class="badge live">LIVE · 1H UPDATE</span><span class="big">지갑 탐색기</span></div>
+<div class="thumb t5"><img class="shot" src="assets/explorer.jpg" alt="하이퍼리퀴드 지갑 탐색기 화면 스냅샷" width="960" height="432" loading="lazy"><span class="badge live">LIVE · 1H UPDATE</span><span class="big">지갑 탐색기</span></div>
 <div class="body"><div class="kicker">HYPERLIQUID EXPLORER</div><h3>하이퍼리퀴드 지갑 탐색기</h3>
 <p>후보 465개 지갑을 건당 수익·기간별 승률·최근거래 활성도·미실현손익으로 비교하고, TOP10 동적 따라가기 섀도우 현황까지 공개합니다.</p>
 <span class="go">열어보기 ↗</span></div></a>
 
 <a class="card" href="https://bobos7707.github.io/us-stock/" target="_blank" rel="noopener" data-track="us-stock">
-<div class="thumb t6"><span class="badge live">LIVE · WEEKDAYS</span><span class="big">미국 주식</span></div>
+<div class="thumb t6"><img class="shot" src="assets/usstock.jpg" alt="미국 주식 분석 화면 스냅샷" width="960" height="432" loading="lazy"><span class="badge live">LIVE · WEEKDAYS</span><span class="big">미국 주식</span></div>
 <div class="body"><div class="kicker">US STOCK ANALYSIS</div><h3>미국 주식 분석</h3>
 <p>SPX·QQQ·NVDA 등 주요 종목의 감마/GEX 레벨, 다크풀 비중, 섹터 상대강도와 이벤트 캘린더를 무료 지연 데이터로 평일 하루 두 번 갱신합니다.</p>
 <span class="go">열어보기 ↗</span></div></a>
