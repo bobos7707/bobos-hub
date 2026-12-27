@@ -279,12 +279,17 @@ body.embed .cmp,body.embed nav.top{display:none}
 <script>
 // 조회수: 같은 브라우저는 하루 1번만 셈
 (function(){var v=document.getElementById("views");var k="bobos-hub-views";var t=new Date().toDateString();
-if(localStorage.getItem(k)===t){v.textContent="조회수는 하루에 한 번만 셉니다";}
+// 2026-12-28 카리나: 에이전트 방문 제외 — ?agent=1 표시를 localStorage에 남기고 헤드리스(webdriver)도 카운트 안 함
+try{var _q=new URLSearchParams(location.search);if(_q.get('agent')==='1')localStorage.setItem('bobos-agent','1');if(_q.get('agent')==='0')localStorage.removeItem('bobos-agent');var _agent=navigator.webdriver||localStorage.getItem('bobos-agent')==='1';}catch(e){var _agent=new URLSearchParams(location.search).get('agent')==='1';}
+if(_agent||localStorage.getItem(k)===t){v.textContent="조회수는 하루에 한 번만 셉니다";}
 else{localStorage.setItem(k,t);v.innerHTML='조회수 <img alt="조회수" style="vertical-align:middle" src="https://hits.sh/bobos7707.github.io/bobos-hub.svg?label=&color=16161a">';}})();
 </script>
 <script>
 // 클릭 통계: 날짜와 유입 경로별 클릭 수만 집계 (개인정보·IP 수집 없음) — 2026-12-26 카리나
 (function(){
+  // 2026-12-28 카리나: 에이전트 방문 제외 — ?agent=1 표시를 localStorage에 남기고 헤드리스(webdriver)도 카운트 안 함
+  try{var _q=new URLSearchParams(location.search);if(_q.get('agent')==='1')localStorage.setItem('bobos-agent','1');if(_q.get('agent')==='0')localStorage.removeItem('bobos-agent');var _agent=navigator.webdriver||localStorage.getItem('bobos-agent')==='1';}catch(e){var _agent=new URLSearchParams(location.search).get('agent')==='1';}
+  if(_agent) return;
   var NS="bobos-hub-k7x9q2m4";
   function src(){
     var p=new URLSearchParams(location.search).get("src");
