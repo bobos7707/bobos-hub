@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BOBOS Hub 클릭 통계 · 보보의 영역전개</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://abacus.jasoncameron.dev" crossorigin>
 <meta name="description" content="BOBOS Hub 연결 버튼의 날짜·유입경로별 클릭 수 통계. 개인정보 없이 클릭 수만 집계합니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
@@ -194,57 +195,113 @@ function dates(){var out=[];var now=new Date();for(var i=DAYS-1;i>=0;i--){var d=
 // 같은 키 캐시(표·섹션 중복 조회 제거) + 실패 시 재시도로 같은 값 보장.
 // 2026-12-28 카리나 수정: 지난 날짜 값은 localStorage에 캐싱하고 오늘 키만 새로
 // 조회한다(294건→21건). 값만 필요하므로 응답이 작은 /get 사용(없는 키는 404=0).
-var infoCache={}, infoQueue=[], infoActive=0;
+// 2026-12-28 카리나 수정(즉효안): ① 오늘 키를 큐 맨 앞으로(날짜 최신순 우선순위)
+// ② 도착한 값부터 점진 렌더(전부 끝나야 그리던 방식 폐기) ③ 오늘 값도 캐시해
+// 재방문 즉시 표시하고 뒤에서 새로고침(stale-while-revalidate).
+var infoCache={}, infoQueue=[], infoActive=0, infoSeq=0, pumpTimer=null;
 var STATS_CACHE_KEY="bobos-stats-cache-v1";
 var statsCache={};
 try{statsCache=JSON.parse(localStorage.getItem(STATS_CACHE_KEY)||"{}");}catch(e){statsCache={};}
 var todayYmd=ymd(new Date());
-function isPastKey(key){var m=key.match(/_(\d{8})$/);return m && m[1]<todayYmd;}
+var values={};   // 화면에 표시할 알려진 값(캐시 또는 조회 완료)
+var settled={};  // 이번 방문에서 조회가 끝난 키(지난 날짜 캐시 포함)
+function cacheValue(key){
+  var e=statsCache[key];
+  if(typeof e==="number") return e;
+  if(e && typeof e.v==="number") return e.v;
+  return null;
+}
+Object.keys(statsCache).forEach(function(k){
+  var v=cacheValue(k);
+  if(v!==null) values[k]=v;
+});
+function keyDate(key){var m=key.match(/_(\d{8})$/);return m?m[1]:null;}
+function isPastKey(key){var d=keyDate(key);return d && d<todayYmd;}
+function isTodayKey(key){return keyDate(key)===todayYmd;}
+function keyAge(key){
+  var d=keyDate(key);
+  if(!d) return 99;
+  var a=Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8));
+  var b=Date.UTC(+todayYmd.slice(0,4),+todayYmd.slice(4,6)-1,+todayYmd.slice(6,8));
+  return Math.max(0,Math.round((b-a)/864e5));
+}
+var saveTimer=null;
 function saveStatsCache(){
   // 최근 14일 범위 밖 키는 버려 캐시가 무한히 커지지 않게 한다.
   var cutoff=ymd(new Date(Date.now()-13*864e5));
   Object.keys(statsCache).forEach(function(k){
-    var m=k.match(/_(\d{8})$/);
-    if(!m || m[1]<cutoff) delete statsCache[k];
+    var d=keyDate(k);
+    if(!d || d<cutoff) delete statsCache[k];
   });
   try{localStorage.setItem(STATS_CACHE_KEY,JSON.stringify(statsCache));}catch(e){}
 }
+function saveStatsCacheSoon(){
+  if(saveTimer!==null) return;
+  saveTimer=setTimeout(function(){saveTimer=null;saveStatsCache();},300);
+}
+function schedulePump(){
+  // 같은 틱에 등록되는 키를 전부 모은 뒤 우선순위순으로 시작한다.
+  // (등록 즉시 시작하면 먼저 등록된 옛 날짜 키가 슬롯을 차지한다.)
+  if(pumpTimer!==null) return;
+  pumpTimer=setTimeout(function(){pumpTimer=null;pumpInfo();},0);
+}
+function enqueue(job){
+  job.age=keyAge(job.key);
+  if(job.seq===undefined) job.seq=infoSeq++;
+  var i=infoQueue.length;
+  while(i>0){
+    var q=infoQueue[i-1];
+    if(q.age<job.age || (q.age===job.age && q.seq<job.seq)) break;
+    i--;
+  }
+  infoQueue.splice(i,0,job);
+  schedulePump();
+}
 function info(key){
   if(infoCache[key]) return infoCache[key];
-  if(isPastKey(key) && typeof statsCache[key]==="number"){
-    infoCache[key]=Promise.resolve(statsCache[key]);
-    return infoCache[key];
+  if(isPastKey(key)){
+    var cv=cacheValue(key);
+    if(cv!==null){
+      values[key]=cv;
+      infoCache[key]=Promise.resolve(cv);
+      return infoCache[key];
+    }
   }
+  // 오늘 키는 캐시값을 먼저 보여주되(values에 이미 심어둠) 항상 새로 조회한다.
   infoCache[key]=new Promise(function(resolve){
-    infoQueue.push({key:key,resolve:resolve,tries:0});
-    pumpInfo();
+    enqueue({key:key,resolve:resolve,tries:0});
   });
   return infoCache[key];
 }
 function pumpInfo(){
   while(infoActive<4 && infoQueue.length){
-    var job=infoQueue.shift(); infoActive++;
-    fetch("https://abacus.jasoncameron.dev/get/"+NS+"/"+job.key)
-      .then(function(r){
-        if(r.status===404) return {value:0};
-        if(!r.ok) throw new Error(r.status);
-        return r.json();
-      })
-      .then(function(j){
-        infoActive--;
-        var v=(j && j.value>0) ? j.value : 0;
-        if(isPastKey(job.key)){statsCache[job.key]=v;saveStatsCache();}
-        job.resolve(v);pumpInfo();
-      })
-      .catch(function(){
-        infoActive--;
-        if(++job.tries<3){setTimeout(function(){infoQueue.unshift(job);pumpInfo();},400*job.tries);}
-        else job.resolve(0);
-        pumpInfo();
-      });
+    (function(job){
+      infoActive++;
+      fetch("https://abacus.jasoncameron.dev/get/"+NS+"/"+job.key)
+        .then(function(r){
+          if(r.status===404) return {value:0};
+          if(!r.ok) throw new Error(r.status);
+          return r.json();
+        })
+        .then(function(j){
+          infoActive--;
+          var v=(j && j.value>0) ? j.value : 0;
+          values[job.key]=v;
+          if(isPastKey(job.key)) statsCache[job.key]=v;
+          else if(isTodayKey(job.key)) statsCache[job.key]={v:v,ts:Date.now()};
+          saveStatsCacheSoon();
+          scheduleRender();
+          job.resolve(v);pumpInfo();
+        })
+        .catch(function(){
+          infoActive--;
+          if(++job.tries<3){setTimeout(function(){enqueue(job);},400*job.tries);}
+          else{values[job.key]=0;scheduleRender();job.resolve(0);}
+          pumpInfo();
+        });
+    })(infoQueue.shift());
   }
 }
-function batch(keys){return Promise.all(keys.map(info));}
 
 var ds = dates();
 var dayKeys = ds.map(function(d){return "all_all_"+ymd(d);});
@@ -252,75 +309,6 @@ var btnKeys = [], btnIndex = [];
 BUTTONS.forEach(function(b,bi){ds.forEach(function(d,di){btnKeys.push(b[0]+"_all_"+ymd(d));btnIndex.push([bi,di]);});});
 var srcKeys = [], srcIndex = [];
 SOURCES.forEach(function(s,si){ds.forEach(function(d,di){srcKeys.push("all_"+s[0]+"_"+ymd(d));srcIndex.push([si,di]);});});
-
-Promise.all([batch(dayKeys), batch(btnKeys), batch(srcKeys)]).then(function(res){
-  var daily = res[0];
-  var btnDaily = BUTTONS.map(function(){return new Array(DAYS).fill(0);});
-  res[1].forEach(function(v,i){btnDaily[btnIndex[i][0]][btnIndex[i][1]]=v;});
-  var srcDaily = SOURCES.map(function(){return new Array(DAYS).fill(0);});
-  res[2].forEach(function(v,i){srcDaily[srcIndex[i][0]][srcIndex[i][1]]=v;});
-
-  var total14 = daily.reduce(function(a,b){return a+b;},0);
-  var total7 = daily.slice(-7).reduce(function(a,b){return a+b;},0);
-  document.getElementById("sum-today").textContent = daily[DAYS-1].toLocaleString();
-  document.getElementById("sum-7d").textContent = total7.toLocaleString();
-  document.getElementById("sum-14d").textContent = total14.toLocaleString();
-
-  // 날짜별 막대그래프
-  document.getElementById("chart-loading").hidden = true;
-  if(total14===0){
-    document.getElementById("chart-empty").hidden = false;
-  } else {
-    var chart=document.getElementById("chart"), xlab=document.getElementById("xlab");
-    var max=Math.max.apply(null,daily.concat([1]));
-    daily.forEach(function(v,i){
-      var bar=document.createElement("div");
-      bar.className="bar"+(i===DAYS-1?" today":"");
-      bar.title=(ds[i].getMonth()+1)+"/"+ds[i].getDate()+" · "+v+"회";
-      bar.innerHTML="<em>"+(v||"")+"</em><i style='height:"+Math.max(2,Math.round(v/max*78))+"%'></i>";
-      chart.appendChild(bar);
-      var s=document.createElement("span");
-      s.textContent=(ds[i].getMonth()+1)+"/"+ds[i].getDate();
-      xlab.appendChild(s);
-    });
-    chart.hidden=false; xlab.hidden=false;
-  }
-
-  // 버튼별 순위
-  var rows = BUTTONS.map(function(b,bi){
-    var sum=btnDaily[bi].reduce(function(a,x){return a+x;},0);
-    return {name:b[1], today:btnDaily[bi][DAYS-1], sum:sum};
-  }).sort(function(a,b){return b.sum-a.sum;});
-  document.getElementById("sum-top").textContent = rows[0].sum>0 ? rows[0].sum.toLocaleString() : "0";
-  if(rows[0].sum>0) document.getElementById("sum-top-sub").textContent = rows[0].name+" · 최근 14일";
-  document.getElementById("rank-loading").hidden = true;
-  var tbody=document.getElementById("rank-body");
-  rows.forEach(function(r,i){
-    var pct = total14? Math.round(r.sum/total14*100) : 0;
-    var tr=document.createElement("tr");
-    tr.innerHTML="<td class='rank'>"+(i+1)+"</td><td><b>"+r.name+"</b></td>"+
-      "<td><div class='sharebar'><i style='width:"+pct+"%'></i></div></td>"+
-      "<td class='num'>"+r.today.toLocaleString()+"</td><td class='num'>"+r.sum.toLocaleString()+" ("+pct+"%)</td>";
-    tbody.appendChild(tr);
-  });
-  document.getElementById("rank").hidden=false;
-
-  // 유입 경로별 비중
-  document.getElementById("src-loading").hidden=true;
-  var list=document.getElementById("src-list");
-  var srcRows=SOURCES.map(function(s,si){
-    return {name:s[1], sum:srcDaily[si].reduce(function(a,x){return a+x;},0)};
-  }).sort(function(a,b){return b.sum-a.sum;});
-  srcRows.forEach(function(r){
-    var pct=total14? Math.round(r.sum/total14*100):0;
-    var div=document.createElement("div");
-    div.className="srcrow";
-    div.innerHTML="<b>"+r.name+"</b><div class='sharebar'><i style='width:"+pct+"%'></i></div>"+
-      "<span class='cnt'>"+r.sum.toLocaleString()+"회 · "+pct+"%</span>";
-    list.appendChild(div);
-  });
-  list.hidden=false;
-});
 
 // 2026-12-26 카리나: 페이지별 조회수 (페이지별 Abacus 키, 조회 전용)
 var PAGES = [
@@ -333,61 +321,175 @@ var PAGES = [
 ];
 var pageKeys=[], pageIndex=[];
 PAGES.forEach(function(pg,pi){ds.forEach(function(d,di){pageKeys.push(pg[0]+"_"+ymd(d));pageIndex.push([pi,di]);});});
-batch(pageKeys).then(function(vals){
-  var daily=PAGES.map(function(){return new Array(DAYS).fill(0);});
-  vals.forEach(function(v,i){daily[pageIndex[i][0]][pageIndex[i][1]]=v;});
-  var rows=PAGES.map(function(pg,pi){
-    return {name:pg[1], today:daily[pi][DAYS-1],
-      sum7:daily[pi].slice(-7).reduce(function(a,x){return a+x;},0),
-      sum14:daily[pi].reduce(function(a,x){return a+x;},0)};
+var expKeys = ds.map(function(d){return "explorer_view_"+ymd(d);});
+
+// ---- 점진 렌더 ----
+function val(key){
+  return Object.prototype.hasOwnProperty.call(values,key) ? values[key] : null;
+}
+function arrOf(keys){return keys.map(val);}
+function sumKnown(a){return a.reduce(function(s,v){return s+(v||0);},0);}
+function sumOrNull(a){
+  return a.every(function(v){return v===null;}) ? null : sumKnown(a);
+}
+function isComplete(keys){return keys.every(function(k){return settled[k];});}
+function fmt(n){return n.toLocaleString();}
+function setCard(id,value,subBase,complete){
+  var el=document.getElementById(id);
+  el.textContent = value===null ? "–" : fmt(value);
+  if(subBase!==null){
+    var sub=el.parentNode.querySelector(".sub");
+    if(sub) sub.textContent = subBase + (complete ? "" : " · 갱신 중…");
+  }
+}
+function setLoading(id,keys){
+  var el=document.getElementById(id);
+  var done=keys.filter(function(k){return settled[k];}).length;
+  el.hidden = done>=keys.length;
+  if(!el.hidden) el.textContent="오늘부터 불러오는 중… ("+done+"/"+keys.length+")";
+}
+function buildChart(chartId,xlabId){
+  var chart=document.getElementById(chartId), xlab=document.getElementById(xlabId);
+  chart.innerHTML=""; xlab.innerHTML="";
+  var bars=ds.map(function(d){
+    var bar=document.createElement("div");
+    bar.innerHTML="<em>…</em><i style='height:2%'></i>";
+    chart.appendChild(bar);
+    var s=document.createElement("span");
+    s.textContent=(d.getMonth()+1)+"/"+d.getDate();
+    xlab.appendChild(s);
+    return bar;
   });
-  var grand=rows.reduce(function(a,r){return a+r.sum14;},0);
-  document.getElementById("views-loading").hidden=true;
-  var tbody=document.getElementById("views-body");
-  rows.forEach(function(r){
+  return bars;
+}
+var chartBars=buildChart("chart","xlab");
+var expBars=buildChart("exp-chart","exp-xlab");
+function updateChart(bars,daily,chartId,xlabId,emptyId,complete){
+  var chart=document.getElementById(chartId), xlab=document.getElementById(xlabId);
+  var empty=document.getElementById(emptyId);
+  var total=sumKnown(daily);
+  if(complete && total===0){
+    chart.hidden=true; xlab.hidden=true; empty.hidden=false;
+    return;
+  }
+  empty.hidden=true; chart.hidden=false; xlab.hidden=false;
+  var max=Math.max.apply(null,daily.map(function(v){return v||0;}).concat([1]));
+  daily.forEach(function(v,i){
+    var bar=bars[i];
+    bar.className="bar"+(i===DAYS-1?" today":"");
+    bar.title=(ds[i].getMonth()+1)+"/"+ds[i].getDate()+" · "+(v===null?"불러오는 중":v+"회");
+    bar.querySelector("em").textContent = v===null ? "…" : (v||"");
+    bar.querySelector("i").style.height = (v===null?2:Math.max(2,Math.round(v/max*78)))+"%";
+  });
+}
+function matrix(keys,index,rows){
+  var m=[];
+  for(var i=0;i<rows;i++){m.push(new Array(DAYS).fill(null));}
+  keys.forEach(function(k,i){m[index[i][0]][index[i][1]]=val(k);});
+  return m;
+}
+function renderAll(){
+  var daily=arrOf(dayKeys);
+  var btnDaily=matrix(btnKeys,btnIndex,BUTTONS.length);
+  var srcDaily=matrix(srcKeys,srcIndex,SOURCES.length);
+  var pageDaily=matrix(pageKeys,pageIndex,PAGES.length);
+  var expDaily=arrOf(expKeys);
+  var total14=sumKnown(daily);
+
+  setCard("sum-today",daily[DAYS-1],"오늘 클릭",!!settled[dayKeys[DAYS-1]]);
+  setCard("sum-7d",sumOrNull(daily.slice(-7)),"최근 7일 클릭",isComplete(dayKeys.slice(-7)));
+  setCard("sum-14d",sumOrNull(daily),"최근 14일 클릭",isComplete(dayKeys));
+
+  setLoading("chart-loading",dayKeys);
+  updateChart(chartBars,daily,"chart","xlab","chart-empty",isComplete(dayKeys));
+
+  // 버튼별 순위
+  var rows=BUTTONS.map(function(b,bi){
+    return {name:b[1], today:btnDaily[bi][DAYS-1], sum:sumKnown(btnDaily[bi])};
+  }).sort(function(a,b){return b.sum-a.sum;});
+  var rankDone=isComplete(btnKeys);
+  setCard("sum-top",rows[0].sum>0||rankDone?rows[0].sum:null,
+    rows[0].sum>0 ? rows[0].name+" · 최근 14일" : "최근 14일 가장 많이 눌린 버튼",rankDone);
+  setLoading("rank-loading",btnKeys);
+  var tbody=document.getElementById("rank-body");
+  tbody.innerHTML="";
+  rows.forEach(function(r,i){
+    var pct=total14?Math.round(r.sum/total14*100):0;
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td class='rank'>"+(i+1)+"</td><td><b>"+r.name+"</b></td>"+
+      "<td><div class='sharebar'><i style='width:"+pct+"%'></i></div></td>"+
+      "<td class='num'>"+(r.today===null?"…":fmt(r.today))+"</td>"+
+      "<td class='num'>"+fmt(r.sum)+" ("+pct+"%)</td>";
+    tbody.appendChild(tr);
+  });
+  document.getElementById("rank").hidden=false;
+
+  // 유입 경로별 비중
+  setLoading("src-loading",srcKeys);
+  var list=document.getElementById("src-list");
+  list.innerHTML="";
+  SOURCES.map(function(s,si){
+    return {name:s[1], sum:sumKnown(srcDaily[si])};
+  }).sort(function(a,b){return b.sum-a.sum;}).forEach(function(r){
+    var pct=total14?Math.round(r.sum/total14*100):0;
+    var div=document.createElement("div");
+    div.className="srcrow";
+    div.innerHTML="<b>"+r.name+"</b><div class='sharebar'><i style='width:"+pct+"%'></i></div>"+
+      "<span class='cnt'>"+fmt(r.sum)+"회 · "+pct+"%</span>";
+    list.appendChild(div);
+  });
+  list.hidden=false;
+
+  // 페이지별 조회수
+  setLoading("views-loading",pageKeys);
+  var vrows=PAGES.map(function(pg,pi){
+    return {name:pg[1], today:pageDaily[pi][DAYS-1],
+      sum7:sumKnown(pageDaily[pi].slice(-7)), sum14:sumKnown(pageDaily[pi])};
+  });
+  var grand=vrows.reduce(function(a,r){return a+r.sum14;},0);
+  var vbody=document.getElementById("views-body");
+  vbody.innerHTML="";
+  vrows.forEach(function(r){
     var pct=grand?Math.round(r.sum14/grand*100):0;
     var tr=document.createElement("tr");
     tr.innerHTML="<td><b>"+r.name+"</b></td>"+
       "<td><div class='sharebar'><i style='width:"+pct+"%'></i></div></td>"+
-      "<td class='num'>"+r.today.toLocaleString()+"</td>"+
-      "<td class='num'>"+r.sum7.toLocaleString()+"</td>"+
-      "<td class='num'>"+r.sum14.toLocaleString()+" ("+pct+"%)</td>";
-    tbody.appendChild(tr);
+      "<td class='num'>"+(r.today===null?"…":fmt(r.today))+"</td>"+
+      "<td class='num'>"+fmt(r.sum7)+"</td>"+
+      "<td class='num'>"+fmt(r.sum14)+" ("+pct+"%)</td>";
+    vbody.appendChild(tr);
   });
   document.getElementById("views-table").hidden=false;
-});
 
-// 2026-12-26 카리나: 탐색기 조회수 (explorer_view_YYYYMMDD, 조회 전용)
-batch(ds.map(function(d){return "explorer_view_"+ymd(d);})).then(function(daily){
-  var total14=daily.reduce(function(a,b){return a+b;},0);
-  var total7=daily.slice(-7).reduce(function(a,b){return a+b;},0);
-  document.getElementById("exp-today").textContent=daily[DAYS-1].toLocaleString();
-  document.getElementById("exp-7d").textContent=total7.toLocaleString();
-  document.getElementById("exp-14d").textContent=total14.toLocaleString();
-  var peak=Math.max.apply(null,daily.concat([0]));
-  document.getElementById("exp-top").textContent=peak.toLocaleString();
+  // 탐색기 조회수
+  setCard("exp-today",expDaily[DAYS-1],"오늘 조회",!!settled[expKeys[DAYS-1]]);
+  setCard("exp-7d",sumOrNull(expDaily.slice(-7)),"최근 7일 조회",isComplete(expKeys.slice(-7)));
+  setCard("exp-14d",sumOrNull(expDaily),"최근 14일 조회",isComplete(expKeys));
+  var knownExp=expDaily.filter(function(v){return v!==null;});
+  var peak=knownExp.length?Math.max.apply(null,knownExp):null;
+  var peakSub="최근 14일 가장 많이 본 날";
   if(peak>0){
-    var pi=daily.indexOf(peak);
-    document.getElementById("exp-top-sub").textContent=(ds[pi].getMonth()+1)+"/"+ds[pi].getDate()+" · "+peak.toLocaleString()+"회";
+    var pi=expDaily.indexOf(peak);
+    peakSub=(ds[pi].getMonth()+1)+"/"+ds[pi].getDate()+" · "+fmt(peak)+"회";
   }
-  document.getElementById("exp-loading").hidden=true;
-  if(total14===0){
-    document.getElementById("exp-empty").hidden=false;
-  } else {
-    var chart=document.getElementById("exp-chart"), xlab=document.getElementById("exp-xlab");
-    var max=Math.max.apply(null,daily.concat([1]));
-    daily.forEach(function(v,i){
-      var bar=document.createElement("div");
-      bar.className="bar"+(i===DAYS-1?" today":"");
-      bar.title=(ds[i].getMonth()+1)+"/"+ds[i].getDate()+" · "+v+"회";
-      bar.innerHTML="<em>"+(v||"")+"</em><i style='height:"+Math.max(2,Math.round(v/max*78))+"%'></i>";
-      chart.appendChild(bar);
-      var s=document.createElement("span");
-      s.textContent=(ds[i].getMonth()+1)+"/"+ds[i].getDate();
-      xlab.appendChild(s);
-    });
-    chart.hidden=false; xlab.hidden=false;
-  }
+  setCard("exp-top",peak,peakSub,isComplete(expKeys));
+  setLoading("exp-loading",expKeys);
+  updateChart(expBars,expDaily,"exp-chart","exp-xlab","exp-empty",isComplete(expKeys));
+}
+var renderTimer=null;
+function scheduleRender(){
+  if(renderTimer!==null) return;
+  renderTimer=setTimeout(function(){renderTimer=null;renderAll();},120);
+}
+
+// 캐시값으로 즉시 그리고, 오늘 키부터 조회해 도착하는 대로 갱신한다.
+renderAll();
+var allKeys=[];
+[dayKeys,btnKeys,srcKeys,pageKeys].forEach(function(list){
+  list.forEach(function(k){if(allKeys.indexOf(k)<0) allKeys.push(k);});
+});
+allKeys.forEach(function(k){
+  info(k).then(function(){settled[k]=true;scheduleRender();});
 });
 </script>
 </body>
