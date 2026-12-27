@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOBOS Map · 모든 시스템을 한 장의 지도로</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="보보스가 만들고 운영하는 앱·도구·시스템을 한 장의 지도로 보는 BOBOS Hub 별도 버전.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--bg:#FBFBFC;--card:#fff;--ink:#121317;--body:#3E454F;--mut:#6B7280;--line:rgba(18,19,23,.12);--acc:#0052CC;--cyan:#00A3C7;--green:#0B8A4B;--amber:#B45309;--chip:#EFF3F8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--body);font-family:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;background-image:radial-gradient(rgba(18,19,23,.07) 1px,transparent 1px);background-size:24px 24px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,72px)}
+.mono{font-family:"JetBrains Mono",monospace}
+nav{position:sticky;top:0;z-index:50;background:rgba(251,251,252,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1240px;margin:0 auto;padding:14px clamp(20px,5vw,72px);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-weight:800;font-size:20px;color:var(--ink);letter-spacing:-.02em}.logo b{background:linear-gradient(90deg,var(--acc),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}.logo span{color:var(--cyan)}
+nav .links{display:flex;gap:20px;font-size:14px;font-weight:600;color:var(--mut)}nav .links a:hover{color:var(--acc)}
+header{padding:72px 0 40px}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.22em;color:var(--acc);font-weight:700}
+h1{font-size:clamp(42px,7vw,80px);line-height:1.04;letter-spacing:-.035em;color:var(--ink);margin:16px 0}
+h1 .thin{color:var(--mut);font-weight:300}
+.lede{font-size:20px;max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:40px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.stat b{display:block;font-size:32px;color:var(--ink);letter-spacing:-.02em}.stat span{font-size:14px;color:var(--mut)}
+.map{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:24px;overflow:hidden}
+.map h2,.sec h2{font-size:24px;color:var(--ink);letter-spacing:-.02em}
+.map p{font-size:14px;color:var(--mut);margin:4px 0 16px}
+svg{width:100%;height:auto;display:block}
+.node{fill:#fff;stroke:rgba(18,19,23,.25);stroke-width:1.2}.node.hot{stroke:var(--acc);stroke-width:2}
+.edge{stroke:rgba(0,82,204,.35);stroke-width:1.4;stroke-dasharray:5 5}
+text{font-family:"JetBrains Mono",monospace;font-size:12px;fill:var(--ink);font-weight:700}
+.sec{padding:40px 0 8px}.sec>p{color:var(--mut);margin:4px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:block;transition:.18s}
+a.card:hover{border-color:var(--acc);box-shadow:0 0 0 1px rgba(0,82,204,.3),0 16px 32px -20px rgba(0,82,204,.45);transform:translateY(-2px)}
+.tag{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.18em;color:var(--acc);font-weight:700}
+.card h3{font-size:20px;color:var(--ink);margin:8px 0 6px;letter-spacing:-.02em}
+.card p{font-size:14px}
+.row{display:flex;justify-content:space-between;gap:12px;margin-top:16px;font-family:"JetBrains Mono",monospace;font-size:12px}
+.live{color:var(--green);font-weight:700}.priv{color:var(--amber);font-weight:700}.open{color:var(--acc);font-weight:700;text-decoration:underline}
+.rows{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.r{display:grid;grid-template-columns:1.4fr 2fr auto;gap:16px;padding:16px 20px;border-top:1px solid var(--line);align-items:center}
+.r:first-child{border-top:0}.r b{color:var(--ink)}.r span{font-size:14px}
+footer{padding:56px 0 40px;color:var(--mut);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.stats,.grid{grid-template-columns:1fr 1fr}.r{grid-template-columns:1fr}}
+@media(max-width:560px){.stats,.grid{grid-template-columns:1fr}nav .links{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="in"><a class="logo" href="./"><b>BOBOS</b><span>/</span> MAP</a><div class="links"><a href="#apps">대표 앱</a><a href="#systems">시스템</a><a href="./">기존 허브</a><a href="ux.html">UX 버전</a></div></div></nav>
+<main class="wrap">
+<header>
+<div class="eyebrow">BOBOS SYSTEMS · MAP VIEW</div>
+<h1>모든 시스템을<br><span class="thin">한 장의 지도로.</span></h1>
+<p class="lede">연금·하이퍼리퀴드·미국 주식·이미지 생성까지, 보보스가 만들고 운영하는 앱과 도구가 어디에 있고 무엇과 이어지는지 한눈에 봅니다.</p>
+<div class="stats">
+<div class="stat"><b>5</b><span>공개 웹 앱</span></div>
+<div class="stat"><b>465+</b><span>추적 지갑 후보</span></div>
+<div class="stat"><b>24/7</b><span>고수 지갑 감시</span></div>
+<div class="stat"><b>1h</b><span>공개 스냅샷 갱신</span></div>
+</div>
+<div class="map">
+<h2>시스템 지도</h2><p>가운데 BOBOS를 기준으로 공개 앱과 비공개 시스템이 어떻게 이어지는지 보여줍니다.</p>
+<svg viewBox="0 0 1000 360" role="img" aria-label="BOBOS 시스템 연결 지도">
+<line class="edge" x1="500" y1="180" x2="150" y2="70"/><line class="edge" x1="500" y1="180" x2="380" y2="60"/><line class="edge" x1="500" y1="180" x2="640" y2="60"/><line class="edge" x1="500" y1="180" x2="860" y2="80"/><line class="edge" x1="500" y1="180" x2="180" y2="300"/><line class="edge" x1="500" y1="180" x2="500" y2="310"/><line class="edge" x1="500" y1="180" x2="820" y2="300"/>
+<circle class="node hot" cx="500" cy="180" r="52"/><text x="500" y="186" text-anchor="middle">BOBOS</text>
+<circle class="node" cx="150" cy="70" r="38"/><text x="150" y="76" text-anchor="middle">연금</text>
+<circle class="node" cx="380" cy="60" r="38"/><text x="380" y="66" text-anchor="middle">고수지갑</text>
+<circle class="node" cx="640" cy="60" r="38"/><text x="640" y="66" text-anchor="middle">탐색기</text>
+<circle class="node" cx="860" cy="80" r="38"/><text x="860" y="86" text-anchor="middle">미국주식</text>
+<circle class="node" cx="180" cy="300" r="38"/><text x="180" y="306" text-anchor="middle">딸깍변신</text>
+<circle class="node" cx="500" cy="310" r="38"/><text x="500" y="316" text-anchor="middle">디젠봇</text>
+<circle class="node" cx="820" cy="300" r="38"/><text x="820" y="306" text-anchor="middle">AI News</text>
+</svg></div>
+</header>
+
+<section class="sec" id="apps"><h2>대표 앱</h2><p>브라우저에서 바로 열리는 공개 앱입니다.</p>
+<div class="grid">
+<a class="card" href="https://bobos7707.github.io/my-pension/"><div class="tag">PENSION</div><h3>나의 연금 포털</h3><p>퇴직연금 ETF 한도와 분기 스윙 규칙, 전략 백테스트를 한 화면에서 봅니다.</p><div class="row"><span class="live">● LIVE</span><span class="open">열어보기 ↗</span></div></a>
+<a class="card" href="https://bobos7707.github.io/hl-tracker-bobos/"><div class="tag">HYPERLIQUID</div><h3>고수 지갑 트래커</h3><p>선별한 고수 지갑 18개의 포지션과 카피 섀도우 성적을 공개합니다.</p><div class="row"><span class="live">● 1H UPDATE</span><span class="open">열어보기 ↗</span></div></a>
+<a class="card" href="https://bobos7707.github.io/hl-explorer/"><div class="tag">EXPLORER</div><h3>지갑 탐색기</h3><p>후보 지갑을 건당 수익·승률·미실현으로 비교하고 추적 후보를 골라냅니다.</p><div class="row"><span class="live">● 1H UPDATE</span><span class="open">열어보기 ↗</span></div></a>
+<a class="card" href="https://bobos7707.github.io/us-stock/"><div class="tag">US STOCK</div><h3>미국 주식 분석</h3><p>SPX·QQQ·NVDA 감마 레벨, 다크풀 비중, 상대강도와 이벤트를 봅니다.</p><div class="row"><span class="live">● WEEKDAYS</span><span class="open">열어보기 ↗</span></div></a>
+<a class="card" href="https://muse.ai/s/imiji-jadong-saengseong-cxt7bxt08xnxwxoa/wwIBu8aZnq31q819oPoPV5TUq16rsFiGbI-NKjC-8zE"><div class="tag">IMAGE STUDIO</div><h3>딸깍변신</h3><p>인물 이미지를 올리고 모드·스타일·배경을 골라 바리에이션을 만듭니다. 공개본은 보기 전용입니다.</p><div class="row"><span class="live">● PUBLIC</span><span class="open">열어보기 ↗</span></div></a>
+<div class="card"><div class="tag">GAME</div><h3>GangnamBlackout</h3><p>정전이 무기가 되는 실사 싱글플레이 FPS 미션. Unreal Engine 5.9로 개발 중입니다.</p><div class="row"><span class="priv">● IN DEVELOPMENT</span><span>비공개</span></div></div>
+</div></section>
+
+<section class="sec" id="systems"><h2>시스템</h2><p>매일 돌아가는 자동화와 분석 시스템입니다. 일부는 비공개로 운영합니다.</p>
+<div class="rows">
+<div class="r"><b>디젠봇 신호 시스템</b><span>홀더 가속·시청자 급등·채널 겹침을 실시간으로 포착해 섀도우로 검증합니다.</span><span class="priv">비공개</span></div>
+<div class="r"><b>고수 지갑 24/7 감시</b><span>새 포지션·방향 전환·분할 매매 시작을 텔레그램으로 바로 알립니다.</span><span class="priv">비공개</span></div>
+<div class="r"><b>TOP10 동적 따라가기</b><span>상위 지갑만 매일 재선정해 따라가는 페이퍼 섀도우입니다.</span><span class="priv">비공개</span></div>
+<div class="r"><b>AI News 자동 요약</b><span>매일 아침 AI 소식을 모아 핵심만 추려 브리핑합니다.</span><span class="priv">비공개</span></div>
+<div class="r"><b>전략 검증 랩</b><span>아이디어마다 판정 기준을 정하고 기간 분리·비용 반영까지 통과해야 채택합니다.</span><span class="priv">비공개</span></div>
+</div></section>
+<footer><span>© 보보의 영역전개 · BOBOS Map은 기존 허브와 분리된 별도 버전입니다.</span><a class="open" href="./">기존 허브로 가기</a></footer>
+</main>
+</body>
+</html>
