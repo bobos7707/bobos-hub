@@ -47,12 +47,13 @@ a.card:hover,a.card:focus-visible{transform:translateY(-4px);border-color:var(--
 a.card,a.tool,a.ch{background:linear-gradient(180deg,var(--linked-bg),var(--card));border-color:var(--linked-line)}
 .thumb{height:168px;position:relative;display:flex;align-items:flex-end;padding:18px}
 .thumb .big{font-size:36px;font-weight:800;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.4)}
-/* 대표 앱 페이지 스냅샷 썸네일 (2026-12-27 사용자 지시) */
-.thumb img.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
-.thumb:has(img.shot)::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,13,18,.04) 45%,rgba(10,13,18,.58))}
-.thumb .badge{z-index:1}.thumb .big{position:relative;z-index:1}
-a.card:hover .thumb img.shot{transform:scale(1.03)}
-.thumb img.shot{transition:transform .35s ease}
+/* 대표 앱 카드 그림·도형 (2026-12-28 사용자 지시: 스냅샷 대신) */
+.thumb{overflow:hidden}
+.thumb::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-70px;top:-110px;background:rgba(255,255,255,.13)}
+.thumb::after{content:"";position:absolute;width:130px;height:130px;border:1px solid rgba(255,255,255,.22);border-radius:50%;right:34px;bottom:-78px}
+.thumb .art{position:absolute;right:14px;top:18px;width:138px;height:104px;color:rgba(255,255,255,.88);fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.9;transition:transform .35s ease}
+a.card:hover .thumb .art{transform:translateY(-3px) scale(1.04)}
+.thumb .badge{z-index:2}.thumb .big{position:relative;z-index:1}
 .badge{position:absolute;top:14px;left:14px;background:rgba(10,13,18,.55);backdrop-filter:blur(6px);color:#fff;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.08em;padding:5px 11px;border-radius:999px}
 .badge.live{background:var(--acc);color:#fff}
 .t1{background:linear-gradient(135deg,#0A2A5E,#0052CC 130%)}
@@ -119,43 +120,43 @@ a.ch:hover,a.ch:focus-visible{transform:translateY(-2px);border-color:var(--acc)
 <p class="sec-sub">브라우저에서 바로 열리는 공개 앱과 개발 중인 프로젝트</p>
 <div class="grid">
 <a class="card" href="https://bobos7707.github.io/my-pension/" target="_blank" rel="noopener" data-track="pension">
-<div class="thumb t1"><img class="shot" src="assets/pension.jpg" alt="나의 연금 포털 화면 스냅샷" width="960" height="432" loading="lazy"><span class="badge live">LIVE · 2026.12</span><span class="big">나의 연금</span></div>
+<div class="thumb t1"><svg class="art" viewBox="0 0 160 120" aria-hidden="true"><circle cx="112" cy="34" r="20"/><path d="M112 24v20M104 30c2-3 14-3 16 1 2 5-4 6-8 7s-10 2-8 7c2 4 14 4 16 0"/><path d="M18 96h124M34 96V72M62 96V58M90 96V44M118 96V30"/><path d="M28 66l28-14 28-12 34-18"/></svg><span class="badge live">LIVE · 2026.12</span><span class="big">나의 연금</span></div>
 <div class="body"><div class="kicker">PENSION PORTAL</div><h3>나의 연금 포털</h3>
 <p>퇴직연금 ETF 1,200여 종목을 한도(70%/100%)까지 확인해 조합을 찾고, 분기 스윙 규칙과 전략 백테스트까지 한 화면에서 봅니다. 평일 장 마감 후 자동 업데이트.</p>
 <span class="go">열어보기 ↗</span></div></a>
 
 <a class="card" href="https://bobos7707.github.io/hl-tracker-bobos/" target="_blank" rel="noopener" data-track="hl-tracker">
-<div class="thumb t2"><img class="shot" src="assets/tracker.jpg" alt="하이퍼리퀴드 고수 지갑 트래커 화면 스냅샷" width="960" height="432" loading="lazy"><span class="badge live">LIVE · 1H UPDATE</span><span class="big">고수 지갑</span></div>
+<div class="thumb t2"><svg class="art" viewBox="0 0 160 120" aria-hidden="true"><path d="M22 70c18-30 58-42 92-26 12 6 18 14 24 12-2 10-8 16-18 20-30 12-76 8-98-6Z"/><circle cx="112" cy="58" r="3" fill="currentColor"/><path d="M34 88c16 8 34 10 52 4M52 34c8-10 22-14 34-10"/></svg><span class="badge live">LIVE · 1H UPDATE</span><span class="big">고수 지갑</span></div>
 <div class="body"><div class="kicker">HYPERLIQUID TRACKER</div><h3>하이퍼리퀴드 고수 지갑 트래커</h3>
 <p>선별한 고수 지갑 18개의 포지션과 카피 섀도우 성적을 공개합니다. 숏만 고정 단위 장부까지, 판정 기준을 먼저 정하고 숫자로 검증합니다.</p>
 <span class="go">열어보기 ↗</span></div></a>
 
 <a class="card" href="https://bobos7707.github.io/hl-explorer/" target="_blank" rel="noopener" data-track="hl-explorer">
-<div class="thumb t5"><img class="shot" src="assets/explorer.jpg" alt="하이퍼리퀴드 지갑 탐색기 화면 스냅샷" width="960" height="432" loading="lazy"><span class="badge live">LIVE · 1H UPDATE</span><span class="big">지갑 탐색기</span></div>
+<div class="thumb t5"><svg class="art" viewBox="0 0 160 120" aria-hidden="true"><circle cx="68" cy="54" r="34"/><path d="M94 80l38 32M68 34v40M48 54h40"/><circle cx="48" cy="38" r="4" fill="currentColor"/><circle cx="88" cy="44" r="4" fill="currentColor"/><circle cx="66" cy="72" r="4" fill="currentColor"/></svg><span class="badge live">LIVE · 1H UPDATE</span><span class="big">지갑 탐색기</span></div>
 <div class="body"><div class="kicker">HYPERLIQUID EXPLORER</div><h3>하이퍼리퀴드 지갑 탐색기</h3>
 <p>후보 465개 지갑을 건당 수익·기간별 승률·최근거래 활성도·미실현손익으로 비교하고, TOP10 동적 따라가기 섀도우 현황까지 공개합니다.</p>
 <span class="go">열어보기 ↗</span></div></a>
 
 <a class="card" href="https://bobos7707.github.io/us-stock/" target="_blank" rel="noopener" data-track="us-stock">
-<div class="thumb t6"><img class="shot" src="assets/usstock.jpg" alt="미국 주식 분석 화면 스냅샷" width="960" height="432" loading="lazy"><span class="badge live">LIVE · WEEKDAYS</span><span class="big">미국 주식</span></div>
+<div class="thumb t6"><svg class="art" viewBox="0 0 160 120" aria-hidden="true"><path d="M20 100h124M36 100V64M64 100V46M92 100V58M120 100V30"/><path d="M28 58h16v22H28zM56 38h16v28H56zM84 50h16v20H84zM112 22h16v30h-16z"/><path d="M24 72l34-22 28 10 40-34"/></svg><span class="badge live">LIVE · WEEKDAYS</span><span class="big">미국 주식</span></div>
 <div class="body"><div class="kicker">US STOCK ANALYSIS</div><h3>미국 주식 분석</h3>
 <p>SPX·QQQ·NVDA 등 주요 종목의 감마/GEX 레벨, 다크풀 비중, 섹터 상대강도와 이벤트 캘린더를 무료 지연 데이터로 평일 하루 두 번 갱신합니다.</p>
 <span class="go">열어보기 ↗</span></div></a>
 
 <div class="card">
-<div class="thumb t3"><span class="badge">PRIVATE APP</span><span class="big">필름 스냅</span></div>
+<div class="thumb t3"><svg class="art" viewBox="0 0 160 120" aria-hidden="true"><circle cx="86" cy="58" r="42"/><circle cx="86" cy="58" r="17"/><path d="M86 16l14 28M122 38l-22 12M122 82l-24-8M86 100L72 72M50 82l22-12M50 38l24 8"/></svg><span class="badge">PRIVATE APP</span><span class="big">필름 스냅</span></div>
 <div class="body"><div class="kicker">AI PHOTO STUDIO</div><h3>필름 스냅 사진 생성</h3>
 <p>요청을 제출하면 실제로 이미지가 생성돼 히스토리와 라이브러리에 쌓이는 개인용 AI 사진 스튜디오. 필름 카메라 감성의 스냅을 만듭니다.</p>
 <span class="go off">비공개 운영 중</span></div></div>
 
 <a class="card" href="https://muse.ai/s/imiji-jadong-saengseong-cxt7bxt08xnxwxoa/wwIBu8aZnq31q819oPoPV5TUq16rsFiGbI-NKjC-8zE" target="_blank" rel="noopener" data-track="image-gen">
-<div class="thumb t7"><span class="badge">PUBLIC · VIEW ONLY</span><span class="big">딸깍변신</span></div>
+<div class="thumb t7"><svg class="art" viewBox="0 0 160 120" aria-hidden="true"><path d="M84 14l8 28 28 8-28 8-8 28-8-28-28-8 28-8z"/><path d="M126 66l4 14 14 4-14 4-4 14-4-14-14-4 14-4z"/><circle cx="42" cy="88" r="18"/><path d="M34 88h16M42 80v16"/></svg><span class="badge">PUBLIC · VIEW ONLY</span><span class="big">딸깍변신</span></div>
 <div class="body"><div class="kicker">ONE-CLICK TRANSFORM</div><h3>딸깍변신</h3>
 <p>인물 이미지를 올리고 모드·스타일·배경·의상·포즈를 골라 바리에이션을 만드는 스튜디오. 공개본은 화면 보기 전용이라 실제 생성은 원본 앱에서만 됩니다.</p>
 <span class="go">공개본 열어보기 ↗</span></div></a>
 
 <div class="card">
-<div class="thumb t4"><span class="badge">IN DEVELOPMENT</span><span class="big">Gangnam<br>Blackout</span></div>
+<div class="thumb t4"><svg class="art" viewBox="0 0 160 120" aria-hidden="true"><path d="M22 104V48h28v56M50 104V28h34v76M84 104V58h28v46M112 104V38h26v66"/><path d="M18 104h128M62 44h8M62 60h8M62 76h8M122 56h6M122 72h6"/><path d="M96 12l-12 24h12l-8 20 24-28H98z"/></svg><span class="badge">IN DEVELOPMENT</span><span class="big">Gangnam<br>Blackout</span></div>
 <div class="body"><div class="kicker">UE5.9 · SINGLE FPS</div><h3>GangnamBlackout</h3>
 <p>장대비 속 강남역, 정전이 무기가 되는 실사 싱글플레이 FPS 미션. Unreal Engine 5.9로 에이전트와 함께 개발 중입니다.</p>
 <span class="go off">개발 중</span></div></div>
