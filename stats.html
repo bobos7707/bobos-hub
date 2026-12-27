@@ -188,25 +188,33 @@ var DAYS = 14;
 function ymd(d){return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");}
 function dates(){var out=[];var now=new Date();for(var i=DAYS-1;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);out.push(d);}return out;}
 
+// 2026-12-27 카리나 수정: 동시 요청 폭주로 일부 조회가 실패해 0으로 표시되던 문제
+// (페이지별 표 탐색기 0 vs 탐색기 섹션 10 불일치). 전역 동시 4개 제한 +
+// 같은 키 캐시(표·섹션 중복 조회 제거) + 실패 시 재시도로 같은 값 보장.
+var infoCache={}, infoQueue=[], infoActive=0;
 function info(key){
-  return fetch("https://abacus.jasoncameron.dev/info/"+NS+"/"+key)
-    .then(function(r){return r.json();})
-    .then(function(j){return (j && j.exists && j.value>0) ? j.value : 0;})
-    .catch(function(){return 0;});
+  if(infoCache[key]) return infoCache[key];
+  infoCache[key]=new Promise(function(resolve){
+    infoQueue.push({key:key,resolve:resolve,tries:0});
+    pumpInfo();
+  });
+  return infoCache[key];
 }
-// 요청 폭주 방지: 16개씩 나눠 조회
-function batch(keys){
-  var out=new Array(keys.length).fill(0);var i=0;
-  function next(){
-    if(i>=keys.length) return Promise.resolve(out);
-    var slice=keys.slice(i,i+16);var base=i;i+=16;
-    return Promise.all(slice.map(info)).then(function(vals){
-      vals.forEach(function(v,j){out[base+j]=v;});
-      return next();
-    });
+function pumpInfo(){
+  while(infoActive<4 && infoQueue.length){
+    var job=infoQueue.shift(); infoActive++;
+    fetch("https://abacus.jasoncameron.dev/info/"+NS+"/"+job.key)
+      .then(function(r){if(!r.ok) throw new Error(r.status);return r.json();})
+      .then(function(j){infoActive--;job.resolve((j && j.exists && j.value>0) ? j.value : 0);pumpInfo();})
+      .catch(function(){
+        infoActive--;
+        if(++job.tries<3){setTimeout(function(){infoQueue.unshift(job);pumpInfo();},400*job.tries);}
+        else job.resolve(0);
+        pumpInfo();
+      });
   }
-  return next();
 }
+function batch(keys){return Promise.all(keys.map(info));}
 
 var ds = dates();
 var dayKeys = ds.map(function(d){return "all_all_"+ymd(d);});
