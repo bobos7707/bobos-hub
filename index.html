@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-:root{--bg:#F8F8F6;--card:#FFFFFF;--ink:#0A0D12;--body:#414A56;--mut:#606975;--line:rgba(10,13,18,.09);--acc:#0052CC;--acc-ring:rgba(0,82,204,.32);--shadow:0 16px 38px -19px rgba(10,25,50,.19);--glass:rgba(248,248,246,.72);--chip:#EFF3F8}
-@media(prefers-color-scheme:dark){:root{--bg:#07090D;--card:#0E1218;--ink:#F2F5F9;--body:#C3CBD6;--mut:#8A94A3;--line:rgba(255,255,255,.09);--acc:#4C9AFF;--acc-ring:rgba(76,154,255,.45);--shadow:0 16px 38px -19px rgba(0,0,0,.6);--glass:rgba(7,9,13,.72);--chip:#141B26}}
+:root{--bg:#F8F8F6;--card:#FFFFFF;--ink:#0A0D12;--body:#414A56;--mut:#606975;--line:rgba(10,13,18,.09);--acc:#0052CC;--acc-ring:rgba(0,82,204,.32);--shadow:0 16px 38px -19px rgba(10,25,50,.19);--glass:rgba(248,248,246,.72);--chip:#EFF3F8;--linked-bg:#F2F7FE;--linked-line:rgba(0,82,204,.28)}
+@media(prefers-color-scheme:dark){:root{--bg:#07090D;--card:#0E1218;--ink:#F2F5F9;--body:#C3CBD6;--mut:#8A94A3;--line:rgba(255,255,255,.09);--acc:#4C9AFF;--acc-ring:rgba(76,154,255,.45);--shadow:0 16px 38px -19px rgba(0,0,0,.6);--glass:rgba(7,9,13,.72);--chip:#141B26;--linked-bg:#101B2A;--linked-line:rgba(76,154,255,.38)}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--body);font-family:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -43,6 +43,8 @@ footer a{color:var(--acc);font-weight:600}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .18s,border-color .18s,box-shadow .18s}
 /* 공개 링크 카드만 호버 테두리 강조 (2026-12-27 사용자 지시) */
 a.card:hover,a.card:focus-visible{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc-ring),0 20px 42px -18px rgba(0,82,204,.38)}
+/* 링크 있는 카드 은은한 색 구분 (2026-12-27 사용자 지시) */
+a.card,a.tool,a.ch{background:linear-gradient(180deg,var(--linked-bg),var(--card));border-color:var(--linked-line)}
 .thumb{height:168px;position:relative;display:flex;align-items:flex-end;padding:18px}
 .thumb .big{font-size:36px;font-weight:800;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.4)}
 .badge{position:absolute;top:14px;left:14px;background:rgba(10,13,18,.55);backdrop-filter:blur(6px);color:#fff;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.08em;padding:5px 11px;border-radius:999px}
@@ -137,8 +139,9 @@ a.ch:hover,a.ch:focus-visible{transform:translateY(-2px);border-color:var(--acc)
 <div class="sec-head"><h2 id="tools">도구 &amp; 시스템</h2><span class="n">11</span></div>
 <p class="sec-sub">매일 돌아가는 자동화와 분석 시스템 (일부는 비공개 운영)</p>
 <div class="grid">
-<div class="tool"><div class="cat">신호 시스템</div><h3>디젠봇 신호 시스템</h3><p>홀더 가속·시청자 급등·채널 겹침을 실시간으로 포착하는 토큰 신호 파이프라인. 신호 기록은 영구 보존하고 섀도우로 검증합니다.</p><div class="tags"><span class="tag">실시간 감지</span><span class="tag">섀도우 검증</span></div></div>
 <a class="tool" href="https://bobos7707.github.io/hl-explorer/" target="_blank" rel="noopener" data-track="hl-explorer"><div class="cat">지갑 분석</div><h3>하이퍼리퀴드 지갑 탐색기</h3><p>후보 465개 지갑의 건당 수익·기간별 승률·최근거래 활성도를 한 표에서 비교하고 추적 후보를 골라냅니다.</p><div class="tags"><span class="tag">열어보기 ↗</span><span class="tag">스크리닝</span><span class="tag">승률 1/7/14/30일</span></div></a>
+<a class="tool" href="https://bobos7707.github.io/us-stock/" target="_blank" rel="noopener" data-track="us-stock"><div class="cat">미국 주식</div><h3>미국 주식 분석</h3><p>SPX·QQQ·NVDA 등 주요 종목의 감마/GEX 레벨(콜 월·풋 월·제로 감마), 다크풀 비중, 섹터 상대강도, 실적·경제지표 이벤트 캘린더를 한 화면에서 봅니다. 무료 지연 데이터로 평일 하루 두 번 갱신합니다.</p><div class="tags"><span class="tag">열어보기 ↗</span><span class="tag">GEX 레벨</span><span class="tag">다크풀</span></div></a>
+<div class="tool"><div class="cat">신호 시스템</div><h3>디젠봇 신호 시스템</h3><p>홀더 가속·시청자 급등·채널 겹침을 실시간으로 포착하는 토큰 신호 파이프라인. 신호 기록은 영구 보존하고 섀도우로 검증합니다.</p><div class="tags"><span class="tag">실시간 감지</span><span class="tag">섀도우 검증</span></div></div>
 <div class="tool"><div class="cat">섀도우</div><h3>TOP10 동적 따라가기</h3><p>건당·승률·활성도 합산 상위 10개 지갑만 매일 재선정해 따라가는 페이퍼 섀도우. 멤버 교체와 진입을 텔레그램으로 알립니다.</p><div class="tags"><span class="tag">매일 재선정</span><span class="tag">페이퍼</span></div></div>
 <div class="tool"><div class="cat">감시</div><h3>고수 지갑 24/7 감시</h3><p>새 포지션·방향 전환·분할 매매(TWAP) 시작을 30초~3분 간격으로 감시해 텔레그램으로 바로 알립니다.</p><div class="tags"><span class="tag">텔레그램 알림</span><span class="tag">TWAP 추적</span></div></div>
 <div class="tool"><div class="cat">아비트라지</div><h3>갭 레이더</h3><p>현물이 선물보다 비싼 갭을 15분마다 기록하는 실험 레이더. 살 수 있는 갭만 골라 모의거래로 판정합니다.</p><div class="tags"><span class="tag">모의거래</span><span class="tag">사전등록 판정</span></div></div>
@@ -146,7 +149,6 @@ a.ch:hover,a.ch:focus-visible{transform:translateY(-2px);border-color:var(--acc)
 <div class="tool"><div class="cat">자동 요약</div><h3>AI News 자동 요약</h3><p>매일 아침 AI 소식을 모아 핵심만 추려 텔레그램과 카카오톡으로 보내는 자동 브리핑.</p><div class="tags"><span class="tag">매일 08:00</span><span class="tag">미디어 첨부</span></div></div>
 <div class="tool"><div class="cat">AI 에이전트</div><h3>카리나 (Muse)</h3><p>이 허브를 포함해 앱 개발·데이터 분석·감시·요약을 함께 하는 개인 AI 에이전트. PC 실측 숫자로 보고합니다.</p><div class="tags"><span class="tag">병렬 에이전트</span><span class="tag">실측 보고</span></div></div>
 <div class="tool"><div class="cat">백테스트</div><h3>전략 검증 랩</h3><p>아이디어마다 사전등록 판정 기준을 정하고 기간 분리·비용 반영·상위 제외까지 통과해야 채택하는 검증 체계.</p><div class="tags"><span class="tag">건당 기대값</span><span class="tag">기간 분리</span></div></div>
-<a class="tool" href="https://bobos7707.github.io/us-stock/" target="_blank" rel="noopener" data-track="us-stock"><div class="cat">미국 주식</div><h3>미국 주식 분석</h3><p>SPX·QQQ·NVDA 등 주요 종목의 감마/GEX 레벨(콜 월·풋 월·제로 감마), 다크풀 비중, 섹터 상대강도, 실적·경제지표 이벤트 캘린더를 한 화면에서 봅니다. 무료 지연 데이터로 평일 하루 두 번 갱신합니다.</p><div class="tags"><span class="tag">열어보기 ↗</span><span class="tag">GEX 레벨</span><span class="tag">다크풀</span></div></a>
 <div class="tool"><div class="cat">대시보드</div><h3>테일 허브</h3><p>집 PC에서 도는 대시보드들을 한곳에 모아 상태 점과 함께 보여주는 개인용 관제 화면.</p><div class="tags"><span class="tag">실시간 상태</span><span class="tag">비공개</span></div></div>
 </div>
 </div></section>
@@ -157,8 +159,8 @@ a.ch:hover,a.ch:focus-visible{transform:translateY(-2px);border-color:var(--acc)
 
 <h3 style="margin:18px 0 12px">사진 · 영상</h3>
 <div class="grid">
-<div class="tool"><div class="cat">개인 앱</div><h3>필름 스냅 사진 생성</h3><p>요청 제출하면 실제로 생성되는 AI 필름 스냅 스튜디오.</p><div class="tags"><span class="tag">개인 앱</span></div></div>
 <a class="tool" href="https://muse.ai/s/ai-dotae-yeongsang-yoyag-yxv72dxmfn8zxs/CFuBCttRoMf0Phieft3romrhcEI-oywiYNJ-LG_50eQ" target="_blank" rel="noopener" data-track="ai-video"><div class="cat">공개 링크</div><h3>AI 도태 영상 요약</h3><p>영상 내용과 댓글 핵심을 정리한 요약 페이지.</p><div class="tags"><span class="tag">열어보기 ↗</span></div></a>
+<div class="tool"><div class="cat">개인 앱</div><h3>필름 스냅 사진 생성</h3><p>요청 제출하면 실제로 생성되는 AI 필름 스냅 스튜디오.</p><div class="tags"><span class="tag">개인 앱</span></div></div>
 </div>
 
 <h3 style="margin:26px 0 12px">트레이딩 대시보드</h3>
